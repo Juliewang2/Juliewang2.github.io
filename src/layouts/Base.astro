@@ -1,0 +1,51 @@
+---
+import '../styles/global.css';
+import { t, otherLang, switchPath, langs, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  title?: string;
+  description?: string;
+}
+
+const { lang, title, description } = Astro.props;
+const tr = t(lang);
+const other = otherLang(lang);
+const path = Astro.url.pathname;
+const pageTitle = title ? `${title} · ${tr('site.title')}` : tr('site.title');
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description ?? tr('site.description')} />
+    {langs.map((l) => <link rel="alternate" hreflang={l} href={new URL(switchPath(path, l), Astro.site)} />)}
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container bar">
+        <a class="brand" href={`/${lang}/`}>{tr('site.title')}</a>
+        <a href={switchPath(path, other)} hreflang={other} lang={other}>{tr('lang.switch')}</a>
+      </div>
+    </header>
+    <main class="container">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="container">{tr('footer.text')}</div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  body { min-height: 100vh; display: flex; flex-direction: column; }
+  main { flex: 1; padding-block: var(--space-5); }
+  .site-header { border-bottom: 1px solid var(--color-border); }
+  .bar { display: flex; justify-content: space-between; align-items: center; padding-block: var(--space-3); }
+  .brand { font-family: var(--font-serif); font-size: 1.25rem; font-weight: 600; color: var(--color-text); text-decoration: none; }
+  .site-footer { border-top: 1px solid var(--color-border); padding-block: var(--space-4); color: var(--color-muted); font-size: 0.9rem; }
+</style>

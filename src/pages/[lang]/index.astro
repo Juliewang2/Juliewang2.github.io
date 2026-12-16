@@ -1,0 +1,14 @@
+---
+import Base from '../../layouts/Base.astro';
+import { t, langPaths, type Lang } from '../../i18n';
+
+export const getStaticPaths = langPaths;
+
+const lang = Astro.params.lang as Lang;
+const tr = t(lang);
+---
+
+<Base lang={lang}>
+  <h1>{tr('home.title')}</h1>
+  <p>{tr('home.intro')}</p>
+</Base>
