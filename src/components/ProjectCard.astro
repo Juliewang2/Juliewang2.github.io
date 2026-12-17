@@ -14,24 +14,23 @@ const p = project[lang];
 <article class="card">
   <header>
     <h3>{p.title}</h3>
-    <span class="date">{p.date}</span>
+    <span class="meta">{p.date}</span>
   </header>
-  <ul class="stack" aria-label="Tech stack">
+  <ul class="tags" aria-label="Tech stack">
     {project.stack.map((s) => <li>{s}</li>)}
   </ul>
   <ul class="points">
     {p.points.map((pt) => <li>{pt}</li>)}
   </ul>
-  <a href={project.repo}>{t(lang)('projects.code')} →</a>
+  <a class="code-link" href={project.repo}>&lt;/&gt; {t(lang)('projects.code')} ↗</a>
 </article>
 
 <style>
-  .card { border: 1px solid var(--color-border); border-radius: var(--radius); padding: var(--space-4); margin-bottom: var(--space-4); }
   header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-1) var(--space-3); }
   h3 { margin: 0; font-size: 1.2rem; }
-  .date { color: var(--color-muted); font-size: 0.9rem; white-space: nowrap; }
-  .stack { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: var(--space-3) 0; padding: 0; list-style: none; }
-  .stack li { background: var(--color-accent-soft); color: var(--color-accent); border-radius: 999px; padding: 0.1rem 0.65rem; font-size: 0.82rem; }
-  .points { padding-left: 1.2rem; margin: 0 0 var(--space-3); }
+  .meta { white-space: nowrap; }
+  .points { padding-left: 1.1rem; margin: 0 0 var(--space-3); color: #c7cede; }
   .points li { margin-bottom: var(--space-1); }
+  .points li::marker { color: var(--color-accent); }
+  .code-link { font-family: var(--font-mono); font-size: 0.85rem; text-decoration: none; }
 </style>

@@ -12,8 +12,14 @@ const tr = t(lang);
 ---
 
 <Base lang={lang} title={tr('projects.title')}>
+  <p class="eyebrow">$ ls ~/projects</p>
   <h1>{tr('projects.title')}</h1>
-  <p>{tr('projects.intro')}</p>
+  <p class="lede">{tr('projects.intro')}</p>
   {projects.map((project) => <ProjectCard lang={lang} project={project} />)}
-  <a href={`${links.github}?tab=repositories`}>{tr('projects.more')} →</a>
+  <a class="button-ghost" href={`${links.github}?tab=repositories`}>{tr('projects.more')} →</a>
 </Base>
+
+<style>
+  h1 { font-size: clamp(2rem, 6vw, 2.8rem); margin: 0 0 var(--space-2); }
+  .lede { color: var(--color-muted); margin-bottom: var(--space-5); }
+</style>

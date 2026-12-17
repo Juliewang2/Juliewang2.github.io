@@ -16,11 +16,12 @@ const sections = [
 ---
 
 <Base lang={lang} title={tr('experience.title')}>
+  <p class="eyebrow">$ cat parcours.log</p>
   <h1>{tr('experience.title')}</h1>
 
-  {sections.map((section) => (
+  {sections.map((section, i) => (
     <section>
-      <h2>{section.title}</h2>
+      <h2 class="section-title"><span class="index">{String(i + 1).padStart(2, '0')}</span>{section.title}</h2>
       {section.intro && <p>{section.intro}</p>}
       <ol class="timeline">
         {section.items.map((item) => {
@@ -41,7 +42,7 @@ const sections = [
   ))}
 
   <section>
-    <h2>{tr('experience.skills')}</h2>
+    <h2 class="section-title"><span class="index">{String(sections.length + 1).padStart(2, '0')}</span>{tr('experience.skills')}</h2>
     <dl class="skills">
       {skills.map((s) => (<><dt>{s[lang]}</dt><dd>{s.items}</dd></>))}
     </dl>
@@ -60,21 +61,24 @@ const sections = [
 </Base>
 
 <style>
-  h2 { font-size: 1.5rem; margin-top: var(--space-5); }
-  .timeline { list-style: none; padding: 0; border-left: 2px solid var(--color-accent-soft); }
-  .timeline > li { position: relative; padding: 0 0 var(--space-4) var(--space-4); }
-  .timeline > li::before { content: ''; position: absolute; left: -7px; top: 0.45rem; width: 12px; height: 12px; border-radius: 50%; background: var(--color-accent); }
+  h1 { font-size: clamp(2rem, 6vw, 2.8rem); margin: 0; }
+  .two-col h2 { font-size: 1.2rem; margin-top: var(--space-6); }
+  .timeline { list-style: none; padding: 0; margin: 0; border-left: 1px solid var(--color-border-strong); }
+  .timeline > li { position: relative; padding: 0 0 var(--space-5) var(--space-4); }
+  .timeline > li:last-child { padding-bottom: 0; }
+  .timeline > li::before { content: ''; position: absolute; left: -5px; top: 0.5rem; width: 9px; height: 9px; border-radius: 50%; background: var(--color-accent-2); box-shadow: 0 0 12px var(--color-accent-2); }
   .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-1) var(--space-3); }
-  h3 { margin: 0; font-size: 1.15rem; }
-  .meta { color: var(--color-muted); font-size: 0.9rem; }
-  .timeline p { margin: var(--space-2) 0; }
-  .timeline ul { padding-left: 1.2rem; margin: 0; }
-  .skills { display: grid; grid-template-columns: max-content 1fr; gap: var(--space-2) var(--space-4); }
-  .skills dt { font-weight: 600; color: var(--color-accent); }
-  .skills dd { margin: 0; }
+  h3 { margin: 0; font-size: 1.1rem; }
+  .timeline p { margin: var(--space-2) 0; color: #c7cede; }
+  .timeline ul { padding-left: 1.1rem; margin: 0; color: #c7cede; }
+  .timeline ul li::marker, .two-col li::marker { color: var(--color-accent); }
+  .skills { display: grid; grid-template-columns: max-content 1fr; gap: var(--space-3) var(--space-4); margin: 0; }
+  .skills dt { font-family: var(--font-mono); font-size: 0.85rem; color: var(--color-accent-2); padding-top: 0.15rem; }
+  .skills dd { margin: 0; color: #c7cede; }
   .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 0 var(--space-5); }
+  .two-col ul { padding-left: 1.1rem; color: #c7cede; }
   @media (max-width: 34rem) {
-    .skills { grid-template-columns: 1fr; }
-    .skills dd { margin-bottom: var(--space-2); }
+    .skills { grid-template-columns: 1fr; gap: var(--space-1); }
+    .skills dd { margin-bottom: var(--space-3); }
   }
 </style>
