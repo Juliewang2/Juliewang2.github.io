@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { t, langPaths, type Lang } from '../../i18n';
+import { projects } from '../../data/projects';
+import { links } from '../../data/profile';
+
+export const getStaticPaths = langPaths;
+
+const lang = Astro.params.lang as Lang;
+const tr = t(lang);
+---
+
+<Base lang={lang} title={tr('projects.title')}>
+  <h1>{tr('projects.title')}</h1>
+  <p>{tr('projects.intro')}</p>
+  {projects.map((project) => <ProjectCard lang={lang} project={project} />)}
+  <a href={`${links.github}?tab=repositories`}>{tr('projects.more')} →</a>
+</Base>

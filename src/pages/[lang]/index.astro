@@ -1,6 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
 import { t, langPaths, type Lang } from '../../i18n';
+import { projects } from '../../data/projects';
+import { links } from '../../data/profile';
 
 export const getStaticPaths = langPaths;
 
@@ -9,6 +12,34 @@ const tr = t(lang);
 ---
 
 <Base lang={lang}>
-  <h1>{tr('home.title')}</h1>
-  <p>{tr('home.intro')}</p>
+  <section class="hero">
+    <h1>Jiayi Wang</h1>
+    <p class="role">{tr('home.role')}</p>
+    <p>{tr('home.intro')}</p>
+    <div class="seeking">
+      <strong>{tr('home.seeking.title')}</strong>
+      <p>{tr('home.seeking')}</p>
+    </div>
+    <ul class="contact" aria-label={tr('home.contact')}>
+      <li><a href={`mailto:${links.email}`}>{links.email}</a></li>
+      <li><a href={links.linkedin}>LinkedIn</a></li>
+      <li><a href={links.github}>GitHub</a></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>{tr('home.featured')}</h2>
+    {projects.filter((p) => p.featured).map((project) => <ProjectCard lang={lang} project={project} />)}
+    <a href={`/${lang}/projects/`}>{tr('home.allProjects')} →</a>
+  </section>
 </Base>
+
+<style>
+  .hero { margin-bottom: var(--space-6); }
+  h1 { font-size: clamp(2.2rem, 6vw, 3rem); margin: 0 0 var(--space-2); }
+  .role { color: var(--color-accent); font-size: 1.15rem; margin-top: 0; }
+  .seeking { border-left: 3px solid var(--color-accent); background: var(--color-accent-soft); padding: var(--space-3) var(--space-4); margin: var(--space-4) 0; }
+  .seeking p { margin: var(--space-1) 0 0; }
+  .contact { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); padding: 0; list-style: none; }
+  h2 { font-size: 1.6rem; margin-bottom: var(--space-4); }
+</style>
