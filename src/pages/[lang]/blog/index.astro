@@ -1,7 +1,7 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import { t, langPaths, type Lang } from '../../../i18n';
-import { notes } from '../../../data/notes';
+import { posts, readingTime } from '../../../data/posts';
 
 export const getStaticPaths = langPaths;
 
@@ -12,18 +12,16 @@ const tr = t(lang);
 <Base lang={lang} title={tr('notes.title')}>
   <h1>{tr('notes.title')}</h1>
   <p>{tr('notes.intro')}</p>
-  {notes.map((note) => {
-    const n = note[lang];
+  {posts.map((post) => {
+    const p = post[lang];
+    const href = `/${lang}/blog/${post.slug}/`;
     return (
       <article class="card">
-        <p class="meta">{n.date} · {n.status}</p>
-        <h2><a href={`/${lang}/notes/${note.slug}/`}>{n.title}</a></h2>
-        <p class="subtitle">{n.subtitle}</p>
-        <p>{n.summary}</p>
-        <p class="links">
-          <a href={`/${lang}/notes/${note.slug}/`}>{tr('notes.read')} →</a>
-          <a href={note.pdf} download>{tr('notes.pdf')}</a>
-        </p>
+        <p class="meta">{p.date} · {readingTime(p)} {tr('notes.minutes')}</p>
+        <h2><a href={href}>{p.title}</a></h2>
+        <p class="subtitle">{p.subtitle}</p>
+        <p>{p.summary}</p>
+        <a href={href}>{tr('notes.read')} →</a>
       </article>
     );
   })}
@@ -36,5 +34,4 @@ const tr = t(lang);
   h2 a:hover { color: var(--color-accent); }
   .meta { color: var(--color-muted); font-size: 0.9rem; margin: 0; }
   .subtitle { color: var(--color-accent); margin-top: 0; }
-  .links { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); margin-bottom: 0; }
 </style>
