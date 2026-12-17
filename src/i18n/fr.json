@@ -23,5 +23,14 @@
   "experience.activities": "Activités",
   "experience.languages": "Langues",
   "experience.skills": "Compétences techniques",
+  "nav.notes": "Notes",
+  "notes.title": "Notes techniques",
+  "notes.intro": "Articles de recherche et notes techniques, expliqués simplement.",
+  "notes.read": "Lire la note",
+  "notes.pdf": "Télécharger l’article (PDF)",
+  "notes.code": "Code et données",
+  "notes.back": "Toutes les notes",
+  "experience.associations": "Associations et bénévolat",
+  "experience.events": "Conférences et événements",
   "footer.text": "© 2026 Jiayi Wang"
 }

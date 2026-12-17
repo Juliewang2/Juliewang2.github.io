@@ -52,9 +52,36 @@ export const education = [
   },
 ];
 
+export const associations = [
+  {
+    en: { title: 'Technical support, ETIC INSA Technologies', place: 'INSA Lyon', date: '', summary: 'Junior enterprise of INSA Lyon: student-run consulting on technical projects for companies.' },
+    fr: { title: 'Support technique, ETIC INSA Technologies', place: 'INSA Lyon', date: '', summary: "Junior-entreprise de l'INSA Lyon : missions de conseil technique réalisées par des élèves pour des entreprises." },
+  },
+  {
+    en: { title: 'Science outreach volunteer', place: '', date: '', summary: '' },
+    fr: { title: 'Bénévole en médiation scientifique', place: '', date: '', summary: '' },
+  },
+];
+
+export const eventsIntro = {
+  en: 'I enjoy attending technology conferences to follow the field and meet researchers.',
+  fr: "J'aime participer à des conférences technologiques pour suivre le domaine et rencontrer des chercheurs.",
+};
+
+export const events = [
+  {
+    en: { title: 'Deep Learning Barcelona Symposium (DLBCN)', place: 'Barcelona, Spain', date: 'Dec 2026', summary: 'Academic discussions with researchers from Mila.' },
+    fr: { title: 'Deep Learning Barcelona Symposium (DLBCN)', place: 'Barcelone, Espagne', date: 'Déc. 2026', summary: 'Échanges scientifiques avec des chercheurs de Mila.' },
+  },
+  {
+    en: { title: 'VivaTech 2026', place: 'Paris, France', date: 'Jun 2026', summary: 'Had the chance to hear Yann LeCun speak.' },
+    fr: { title: 'VivaTech 2026', place: 'Paris, France', date: 'Juin 2026', summary: "J'ai eu la chance d'écouter l'intervention de Yann LeCun." },
+  },
+];
+
 export const activities = {
-  en: ['Technical support at ETIC INSA Technologies (student consulting association)', 'Badminton (INSA Lyon sports association)', 'Chinese calligraphy, travel'],
-  fr: ["Support technique chez ETIC INSA Technologies (junior-entreprise)", 'Badminton (Association sportive INSA Lyon)', 'Calligraphie chinoise, voyages'],
+  en: ['Badminton (INSA Lyon sports association)', 'Chinese calligraphy, travel'],
+  fr: ['Badminton (Association sportive INSA Lyon)', 'Calligraphie chinoise, voyages'],
 };
 
 export const languages = {

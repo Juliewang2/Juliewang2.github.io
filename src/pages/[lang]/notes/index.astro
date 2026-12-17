@@ -1,0 +1,40 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { t, langPaths, type Lang } from '../../../i18n';
+import { notes } from '../../../data/notes';
+
+export const getStaticPaths = langPaths;
+
+const lang = Astro.params.lang as Lang;
+const tr = t(lang);
+---
+
+<Base lang={lang} title={tr('notes.title')}>
+  <h1>{tr('notes.title')}</h1>
+  <p>{tr('notes.intro')}</p>
+  {notes.map((note) => {
+    const n = note[lang];
+    return (
+      <article class="card">
+        <p class="meta">{n.date} · {n.status}</p>
+        <h2><a href={`/${lang}/notes/${note.slug}/`}>{n.title}</a></h2>
+        <p class="subtitle">{n.subtitle}</p>
+        <p>{n.summary}</p>
+        <p class="links">
+          <a href={`/${lang}/notes/${note.slug}/`}>{tr('notes.read')} →</a>
+          <a href={note.pdf} download>{tr('notes.pdf')}</a>
+        </p>
+      </article>
+    );
+  })}
+</Base>
+
+<style>
+  .card { border: 1px solid var(--color-border); border-radius: var(--radius); padding: var(--space-4); margin-top: var(--space-4); }
+  h2 { margin: var(--space-1) 0; font-size: 1.35rem; }
+  h2 a { color: var(--color-text); text-decoration: none; }
+  h2 a:hover { color: var(--color-accent); }
+  .meta { color: var(--color-muted); font-size: 0.9rem; margin: 0; }
+  .subtitle { color: var(--color-accent); margin-top: 0; }
+  .links { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); margin-bottom: 0; }
+</style>

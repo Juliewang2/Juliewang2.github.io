@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { t, langPaths, type Lang } from '../../i18n';
-import { work, education, activities, languages, skills } from '../../data/experience';
+import { work, education, associations, events, eventsIntro, activities, languages, skills } from '../../data/experience';
 
 export const getStaticPaths = langPaths;
 
@@ -10,6 +10,8 @@ const tr = t(lang);
 const sections = [
   { title: tr('experience.work'), items: work },
   { title: tr('experience.education'), items: education },
+  { title: tr('experience.associations'), items: associations },
+  { title: tr('experience.events'), items: events, intro: eventsIntro[lang] },
 ];
 ---
 
@@ -19,6 +21,7 @@ const sections = [
   {sections.map((section) => (
     <section>
       <h2>{section.title}</h2>
+      {section.intro && <p>{section.intro}</p>}
       <ol class="timeline">
         {section.items.map((item) => {
           const e = item[lang];
@@ -26,7 +29,7 @@ const sections = [
             <li>
               <div class="head">
                 <h3>{e.title}</h3>
-                <span class="meta">{e.date} · {e.place}</span>
+                {(e.date || e.place) && <span class="meta">{[e.date, e.place].filter(Boolean).join(' · ')}</span>}
               </div>
               {e.summary && <p>{e.summary}</p>}
               {'points' in e && <ul>{e.points.map((pt) => <li>{pt}</li>)}</ul>}
