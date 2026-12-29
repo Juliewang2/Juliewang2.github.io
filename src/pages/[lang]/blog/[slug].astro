@@ -26,13 +26,29 @@ const p = post[lang];
       <section>
         <h2>{section.title}</h2>
         {section.paragraphs.map((para) => <p>{para}</p>)}
-        {'points' in section && <ul>{section.points.map((pt) => <li>{pt}</li>)}</ul>}
+        {'table' in section && section.table && (
+          <div class="table-wrap">
+            <table>
+              <thead><tr>{section.table.head.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+              <tbody>{section.table.rows.map(([first, ...rest]) => <tr><th scope="row">{first}</th>{rest.map((c) => <td>{c}</td>)}</tr>)}</tbody>
+            </table>
+          </div>
+        )}
+        {'points' in section && section.points && <ul>{section.points.map((pt) => <li>{pt}</li>)}</ul>}
       </section>
     ))}
-    <p class="actions">
-      <a class="button" href={post.pdf} download>{tr('notes.pdf')}</a>
-      <a class="button-ghost" href={post.repo}>&lt;/&gt; {tr('notes.code')} ↗</a>
-    </p>
+    {post.sources && (
+      <section>
+        <h2>{tr('notes.sources')}</h2>
+        <ul>{post.sources.map((s) => <li><a href={s.url}>{s.label}</a></li>)}</ul>
+      </section>
+    )}
+    {(post.pdf || post.repo) && (
+      <p class="actions">
+        {post.pdf && <a class="button" href={post.pdf} download>{tr('notes.pdf')}</a>}
+        {post.repo && <a class="button-ghost" href={post.repo}>&lt;/&gt; {tr('notes.code')} ↗</a>}
+      </p>
+    )}
   </article>
 </Base>
 
@@ -47,5 +63,11 @@ const p = post[lang];
   article li::marker { color: var(--color-accent); }
   .lead { font-size: 1.15rem; color: var(--color-text) !important; border-left: 2px solid var(--color-accent-2); padding-left: var(--space-3); }
   ul li { margin-bottom: var(--space-2); }
+  .table-wrap { overflow-x: auto; margin: var(--space-4) 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+  th, td { padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--color-border); text-align: right; font-variant-numeric: tabular-nums; }
+  th:first-child { text-align: left; padding-left: 0; }
+  thead th { color: var(--color-muted); font-size: 0.85rem; }
+  tbody th { font-weight: 500; }
   .actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin-top: var(--space-5); padding-top: var(--space-4); border-top: 1px solid var(--color-border); }
 </style>
