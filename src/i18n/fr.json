@@ -40,5 +40,12 @@
   "projects.cat.llm": "Applications LLM et agents",
   "projects.cat.research": "Recherche et évaluation",
   "projects.cat.data": "Data engineering",
-  "projects.cat.systems": "Projets de programmation"
+  "projects.cat.systems": "Projets de programmation",
+  "nav.learning": "Apprentissages",
+  "learning.title": "Ce que j'apprends",
+  "learning.intro": "De courtes notes sur ce que j'étudie, ce qui me bloque et ce que cela change dans ma façon de penser.",
+  "learning.learned": "Ce que j'ai appris",
+  "learning.stuck": "Là où j'ai bloqué",
+  "learning.changed": "Ce que cela a changé pour moi",
+  "learning.related": "Lire l'article lié"
 }
