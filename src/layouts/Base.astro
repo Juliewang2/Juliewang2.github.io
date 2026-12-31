@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { t, otherLang, switchPath, langs, type Lang } from '../i18n';
+import { t, langLabels, switchPath, langs, type Lang } from '../i18n';
 
 interface Props {
   lang: Lang;
@@ -10,7 +10,6 @@ interface Props {
 
 const { lang, title, description } = Astro.props;
 const tr = t(lang);
-const other = otherLang(lang);
 const path = Astro.url.pathname;
 const pageTitle = title ? `${title} · ${tr('site.title')}` : tr('site.title');
 const nav = [
@@ -42,7 +41,13 @@ const current = (href: string) => href === `/${lang}/` ? path.replace(/\/?$/, '/
             {nav.map((item) => (
               <li><a href={item.href} aria-current={current(item.href) ? 'page' : undefined}>{item.label}</a></li>
             ))}
-            <li><a class="lang" href={switchPath(path, other)} hreflang={other} lang={other}>{tr('lang.switch')}</a></li>
+            <li>
+              <ul class="langs" aria-label={tr('lang.label')}>
+                {langs.map((l) => (
+                  <li><a class="lang" href={switchPath(path, l)} hreflang={l} lang={l} aria-label={langLabels[l].name} aria-current={l === lang ? 'true' : undefined}>{langLabels[l].short}</a></li>
+                ))}
+              </ul>
+            </li>
           </ul>
         </nav>
       </div>
@@ -70,7 +75,8 @@ const current = (href: string) => href === `/${lang}/` ? path.replace(/\/?$/, '/
   nav a { font-family: var(--font-mono); font-size: 0.85rem; color: var(--color-muted); text-decoration: none; padding-block: var(--space-1); }
   nav a:hover, nav a[aria-current='page'] { color: var(--color-text); }
   nav a[aria-current='page']::before { content: '> '; color: var(--color-accent-2); }
-  .lang { border: 1px solid var(--color-border); border-radius: 6px; padding: 0.15rem 0.55rem !important; color: var(--color-accent) !important; }
-  .lang:hover { border-color: var(--color-accent); }
+  nav .langs { flex-wrap: nowrap; gap: 0; border: 1px solid var(--color-border); border-radius: 6px; }
+  .lang { display: block; padding: 0.15rem 0.5rem; }
+  .lang[aria-current] { color: var(--color-accent); }
   .site-footer { border-top: 1px solid var(--color-border); padding-block: var(--space-4); color: var(--color-muted); font-family: var(--font-mono); font-size: 0.8rem; }
 </style>

@@ -16,6 +16,7 @@ export interface LearningNote {
   post?: string;
   en: NoteText;
   fr: NoteText;
+  zh: NoteText;
 }
 
 // Newest first.

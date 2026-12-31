@@ -5,7 +5,6 @@
   "nav.projects": "Projects",
   "nav.experience": "Experience",
   "nav.label": "Main navigation",
-  "lang.switch": "Français",
   "home.role": "Computer science engineering student · AI, Machine Learning & Data",
   "home.intro": "Engineering student in computer science at INSA Lyon, focused on artificial intelligence, machine learning and data engineering. I build machine learning models, LLM-based systems, NLP pipelines and data pipelines.",
   "home.seeking.title": "Looking for",
@@ -47,5 +46,6 @@
   "learning.learned": "What I learned",
   "learning.stuck": "Where I got stuck",
   "learning.changed": "What changed for me",
-  "learning.related": "Read the related post"
+  "learning.related": "Read the related post",
+  "lang.label": "Language"
 }

@@ -10,12 +10,14 @@
     <style>body { background: #06080d; color: #e6e9f0; font-family: system-ui, sans-serif; } a { color: #a78bfa; }</style>
     <link rel="alternate" hreflang="en" href="/en/" />
     <link rel="alternate" hreflang="fr" href="/fr/" />
+    <link rel="alternate" hreflang="zh" href="/zh/" />
     <script is:inline>
-      location.replace(navigator.language.toLowerCase().startsWith('fr') ? '/fr/' : '/en/');
+      const lang = navigator.language.toLowerCase().slice(0, 2);
+      location.replace(['fr', 'zh'].includes(lang) ? `/${lang}/` : '/en/');
     </script>
     <noscript><meta http-equiv="refresh" content="0; url=/en/" /></noscript>
   </head>
   <body>
-    <a href="/en/">English</a> · <a href="/fr/">Français</a>
+    <a href="/en/">English</a> · <a href="/fr/">Français</a> · <a href="/zh/">中文</a>
   </body>
 </html>

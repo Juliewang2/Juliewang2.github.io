@@ -15,6 +15,7 @@ export interface Project {
   stack: string[];
   en: ProjectText;
   fr: ProjectText;
+  zh: ProjectText;
 }
 
 export const projects: Project[] = [
@@ -42,6 +43,15 @@ export const projects: Project[] = [
         "Déploiement avec vLLM derrière une passerelle FastAPI et suivi de la latence : aucune erreur à 16 requêtes simultanées, latence p95 de 3,0 s.",
       ],
     },
+    zh: {
+      title: "HonestDesk：不再编造联系方式的客服模型",
+      date: "2026 年 12 月",
+      points: [
+        "在 4 GB 显存的笔记本显卡上，用公开的客服对话对 Qwen2.5-0.5B 做 LoRA 和 QLoRA 微调。",
+        "含有编造电话、邮箱或网址的回答，在 200 个新问题上从 4.5% 降到 0%，在 100 个训练中从未出现过的意图的问题上从 12% 降到 0%（LoRA 版本）。",
+        "用 vLLM 部署，前面接 FastAPI 网关并监控延迟：16 个并发请求时没有错误，p95 延迟为 3.0 秒。",
+      ],
+    },
   },
   {
     id: 'rag-pdf',
@@ -65,6 +75,15 @@ export const projects: Project[] = [
         'Réponses en streaming, conversations multi-tours, OCR pour les PDF numérisés et citations précises des sources (à la page).',
         'Recherche hybride combinant recherche dense (FAISS) et sparse (BM25), fusion par Reciprocal Rank Fusion et reranking par LLM.',
         "Framework d'évaluation : sur un benchmark de 449 pages, Hit@4 passe de 0,81 à 0,94 et le MRR progresse de 25 % par rapport à une recherche uniquement vectorielle.",
+      ],
+    },
+    zh: {
+      title: "PDF 文档智能问答（RAG）",
+      date: "2025 年 8 月 – 12 月",
+      points: [
+        "支持流式回答、多轮对话、扫描版 PDF 的 OCR，并给出精确到页码的来源引用。",
+        "混合检索：结合稠密检索（FAISS）和稀疏检索（BM25），用 Reciprocal Rank Fusion 融合，再由大模型重排序。",
+        "评估框架：在 449 页的测试集上，与只用向量检索相比，Hit@4 从 0.81 提高到 0.94，MRR 提高 25%。",
       ],
     },
   },
@@ -92,6 +111,15 @@ export const projects: Project[] = [
         "Les textes récupérés sont filtrés contre l'injection de prompt. Déploiement sur Kubernetes, 28 tests unitaires et une CI qui déploie sur un cluster de test.",
       ],
     },
+    zh: {
+      title: "PatentLens：多租户专利检索 MCP 服务器",
+      date: "2026 年 12 月",
+      points: [
+        "让大模型 agent 通过四个 MCP 工具检索专利、商标和外观设计，采用混合检索（pgvector 加全文检索，用 RRF 融合）。",
+        "用 PostgreSQL 的行级安全在数据库内部隔离租户：没有设置租户时，不返回任何数据。",
+        "对检索到的文本做提示词注入检查。部署在 Kubernetes 上，有 28 个单元测试，CI 流程会部署到测试集群。",
+      ],
+    },
   },
   {
     id: 'juci',
@@ -117,6 +145,15 @@ export const projects: Project[] = [
         "Demande confirmation avant d'exécuter une commande, peut travailler dans un bac à sable Docker et consulte la documentation locale des langages avant de deviner.",
       ],
     },
+    zh: {
+      title: "Juci（锔瓷）：编程 agent",
+      date: "2026 年",
+      points: [
+        "按照 ReAct 范式（推理、行动、观察）实现 agent 循环，基于 SWE-agent / mini-SWE-agent 的架构。",
+        "文件编辑和代码搜索工具，参考了 Claude Code 的文档。",
+        "执行命令前先征求确认，可以在 Docker 沙箱中工作，并且先查本地的编程语言文档，而不是靠猜。",
+      ],
+    },
   },
   {
     id: 'log-classification',
@@ -138,6 +175,14 @@ export const projects: Project[] = [
       points: [
         'Moteur hybride de classification de journaux système : règles regex, embeddings BERT avec régression logistique, et un LLM (DeepSeek R1) pour les cas les plus difficiles.',
         "API de prédiction en temps réel (FastAPI) et pipeline NLP qui étiquette et regroupe de grandes quantités de logs à partir d'un fichier CSV.",
+      ],
+    },
+    zh: {
+      title: "用生成式 AI 做日志分类",
+      date: "2026 年 4 月 – 6 月",
+      points: [
+        "系统日志的混合分类引擎：正则规则、BERT 句向量加逻辑回归，最难的情况交给大模型（DeepSeek R1）。",
+        "实时预测 API（FastAPI）和 NLP 流程，可以对上传的 CSV 中的大量日志进行标注和分组。",
       ],
     },
   },
@@ -163,6 +208,14 @@ export const projects: Project[] = [
         "Graphe RDF et recherche hybride filtrée par droits d'accès : l'index gouverné renvoie la version validée, là où un index naïf renvoie une version provisoire et un devis confidentiel.",
       ],
     },
+    zh: {
+      title: "企业数据审计与治理原型",
+      date: "2026 年 12 月",
+      points: [
+        "把三个模拟数据源（Microsoft Graph 格式的 SharePoint、OData 接口的 SAP PS、文件服务器）汇入统一的 SQL 目录；10 条质量规则检测出 45 处异常。",
+        "RDF 图谱加上按访问权限过滤的混合检索：受治理的索引返回已验证的版本，而普通索引会返回草稿和一份保密报价。",
+      ],
+    },
   },
   {
     id: 'salesforce',
@@ -184,6 +237,14 @@ export const projects: Project[] = [
       points: [
         'Architecture médaillon (bronze / silver / gold), SCD de type 2 idempotent et contrôles de qualité avec mise en quarantaine.',
         'Instantanés quotidiens reconstruits pour Power BI, conçus pour Microsoft Fabric (Lakehouse, Delta) et validés par des tests de bout en bout.',
+      ],
+    },
+    zh: {
+      title: "Salesforce 商机历史数据管道",
+      date: "2026 年",
+      points: [
+        "奖章架构（bronze / silver / gold），幂等的 SCD Type 2，以及带隔离区的数据质量检查。",
+        "为 Power BI 重建每日快照，面向 Microsoft Fabric（Lakehouse、Delta）设计，并通过端到端测试验证。",
       ],
     },
   },
@@ -211,6 +272,15 @@ export const projects: Project[] = [
         "Observation annexe : après un fine-tuning normal, MMLU ne perd qu'environ 2 points, alors que les bonnes réponses sur TriviaQA chutent de 54 % à 21 %.",
       ],
     },
+    zh: {
+      title: "复现 Persona Vectors",
+      date: "2026 年 12 月",
+      points: [
+        "复现了一种防止语言模型在微调时学会产生幻觉的方法，并测试它是否还能改进。",
+        "在所有层上引导后，幻觉分数从 99.5 降到 8.5（微调前为 18.7），所以我设想的改进已经没有多少空间。",
+        "意外发现：普通微调后 MMLU 只下降约 2 分，而 TriviaQA 的正确率从 54% 降到 21%。",
+      ],
+    },
   },
   {
     id: 'mini-graphbench',
@@ -232,6 +302,14 @@ export const projects: Project[] = [
       points: [
         'Une expérience légère qui teste si les LLM comme GPT-4o-mini comprennent vraiment les structures de graphes, ou font seulement de la correspondance de motifs dans le texte.',
         "135 essais : trois tâches sur les graphes, trois façons d'écrire le graphe en texte et trois styles de prompt. Reproduction simplifiée inspirée de GraphOmni (ICLR 2026).",
+      ],
+    },
+    zh: {
+      title: "Mini-GraphBench",
+      date: "2026 年",
+      points: [
+        "一个轻量实验，测试 GPT-4o-mini 这类大模型是真的理解图结构，还是只在文本中匹配模式。",
+        "共 135 次实验：三种图任务、三种把图写成文本的方式、三种提示风格。这是受 GraphOmni（ICLR 2026）启发的简化复现。",
       ],
     },
   },
@@ -259,6 +337,15 @@ export const projects: Project[] = [
         "20 tests, dont des tests de bout en bout avec un vrai client MCP en HTTP.",
       ],
     },
+    zh: {
+      title: "日历 MCP 服务器",
+      date: "2026 年 12 月",
+      points: [
+        "让 AI 助手查看日历，预订、改期或取消预约，并且永远看不到其他客户的数据。",
+        "签名令牌、按工具分配权限、取消前两步确认、限流和审计日志。",
+        "20 个测试，其中包括用真实 MCP 客户端通过 HTTP 进行的端到端测试。",
+      ],
+    },
   },
   {
     id: 'food-chatbot',
@@ -282,6 +369,14 @@ export const projects: Project[] = [
         "Dialogflow détecte l'intention, un webhook FastAPI traite la commande et MySQL l'enregistre.",
       ],
     },
+    zh: {
+      title: "点餐聊天机器人",
+      date: "2026 年 10 月",
+      points: [
+        "顾客在餐厅网站的聊天窗口里，用自然语言下单、修改和查询订单。",
+        "Dialogflow 识别意图，FastAPI webhook 处理订单，MySQL 负责存储。",
+      ],
+    },
   },
   {
     id: 'youtube-mcp',
@@ -301,6 +396,13 @@ export const projects: Project[] = [
       date: "Juin 2026",
       points: [
         "Deux outils MCP qui fournissent à un agent IA la transcription d'une vidéo YouTube, avec ou sans horodatage, dans la langue choisie.",
+      ],
+    },
+    zh: {
+      title: "YouTube 字幕 MCP 服务器",
+      date: "2026 年 6 月",
+      points: [
+        "两个 MCP 工具，为 AI agent 提供 YouTube 视频的字幕，可选语言，可带或不带时间戳。",
       ],
     },
   },
@@ -324,6 +426,13 @@ export const projects: Project[] = [
         "Simulation d'échanges de données logistiques : une API REST reçoit des fichiers XML, JSON ou CSV, puis un pipeline ETL multi-thread les valide, les transforme et les stocke en SQL.",
       ],
     },
+    zh: {
+      title: "EDI 数据处理管道",
+      date: "2026 年 3 月",
+      points: [
+        "模拟物流数据交换：REST API 接收 XML、JSON 或 CSV 文件，再由多线程 ETL 流程校验、转换并存入 SQL。",
+      ],
+    },
   },
   {
     id: 'apache-logs',
@@ -345,6 +454,13 @@ export const projects: Project[] = [
         "Outil en ligne de commande qui classe les pages les plus consultées d'un log Apache et exporte le graphe de navigation entre les pages, avec filtres par heure et par type de fichier.",
       ],
     },
+    zh: {
+      title: "Apache 日志分析器",
+      date: "2026 年初",
+      points: [
+        "命令行工具，统计 Apache 日志中访问最多的页面，并导出页面之间的跳转图，可按小时和文件类型过滤。",
+      ],
+    },
   },
   {
     id: 'route-planner',
@@ -364,6 +480,13 @@ export const projects: Project[] = [
       date: "Début 2026",
       points: [
         "Application console qui enregistre des trajets directs ou à étapes entre villes, liste tous les itinéraires possibles et trouve le plus court avec l'algorithme de Dijkstra.",
+      ],
+    },
+    zh: {
+      title: "路线目录与搜索",
+      date: "2026 年初",
+      points: [
+        "控制台程序，存储城市之间的直达和多段行程，列出所有可行路线，并用 Dijkstra 算法找出最短的一条。",
       ],
     },
   },
@@ -389,6 +512,14 @@ export const projects: Project[] = [
         "Des triggers garantissent l'intégrité référentielle entre sites et des vues matérialisées répliquent les tables partagées. Équipe de quatre ; le dépôt contient le rapport.",
       ],
     },
+    zh: {
+      title: "分布式数据库设计",
+      date: "2026 年初",
+      points: [
+        "把一家虚构公司的集中式数据库拆分到多个站点：水平分片，并用同义词和视图隐藏数据的实际存储位置。",
+        "用触发器保证站点之间的引用完整性，用物化视图复制共享的表。四人团队；仓库中是项目报告。",
+      ],
+    },
   },
   {
     id: 'awale',
@@ -410,6 +541,14 @@ export const projects: Project[] = [
       points: [
         "Version à deux joueurs du jeu traditionnel africain, jouable dans le terminal. Réalisée à deux.",
         "Un serveur TCP pour discuter et défier d'autres joueurs en ligne est encore en cours de développement.",
+      ],
+    },
+    zh: {
+      title: "Awalé 棋盘游戏",
+      date: "2026 年 11 月",
+      points: [
+        "非洲传统棋类游戏的双人版本，在终端中运行。两人合作完成。",
+        "用于在线聊天和挑战其他玩家的 TCP 服务器仍在开发中。",
       ],
     },
   },
@@ -435,6 +574,14 @@ export const projects: Project[] = [
         "Des prédicats comparent les taux de victoire des joueurs minimax et aléatoire sur de nombreuses parties. Équipe de cinq.",
       ],
     },
+    zh: {
+      title: "Nim 游戏 AI",
+      date: "2026 年 12 月",
+      points: [
+        "玩家轮流拿 1 到 3 根木棍，拿到最后一根的人输。AI 用 minimax 搜索选择走法，搜索深度限制为 7。",
+        "包含统计功能，可在大量对局中比较 minimax 玩家和随机玩家的胜率。五人团队。",
+      ],
+    },
   },
   {
     id: 'java-clients',
@@ -456,6 +603,13 @@ export const projects: Project[] = [
         "Projet de cours sur l'architecture en couches : console, service, accès aux données et base de données sont séparés. Inscription et liste des clients, avec un e-mail de confirmation simulé.",
       ],
     },
+    zh: {
+      title: "Java 客户注册系统",
+      date: "2026 年 3 月",
+      points: [
+        "分层架构课程项目：控制台、服务、数据访问和数据库各自独立。可以注册和列出客户，并模拟发送确认邮件。",
+      ],
+    },
   },
   {
     id: 'route-planner-v1',
@@ -475,6 +629,13 @@ export const projects: Project[] = [
       date: "Janv. 2026",
       points: [
         "La première version du catalogue de trajets, construite sur une liste chaînée écrite à la main avec gestion manuelle de la mémoire, sans la bibliothèque standard.",
+      ],
+    },
+    zh: {
+      title: "路线目录（第一版）",
+      date: "2026 年 1 月",
+      points: [
+        "路线目录的第一个版本，使用手写链表并手动管理内存，没有使用标准库容器。",
       ],
     },
   },

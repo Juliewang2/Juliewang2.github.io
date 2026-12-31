@@ -5,7 +5,6 @@
   "nav.projects": "Projets",
   "nav.experience": "Parcours",
   "nav.label": "Navigation principale",
-  "lang.switch": "English",
   "home.role": "Élève-ingénieure en informatique · IA, Machine Learning & Data",
   "home.intro": "Élève-ingénieure en informatique à l'INSA Lyon, spécialisée en intelligence artificielle, machine learning et data engineering. Je développe des modèles de machine learning, des systèmes basés sur les LLM, des pipelines NLP et des pipelines de données.",
   "home.seeking.title": "Recherche",
@@ -47,5 +46,6 @@
   "learning.learned": "Ce que j'ai appris",
   "learning.stuck": "Là où j'ai bloqué",
   "learning.changed": "Ce que cela a changé pour moi",
-  "learning.related": "Lire l'article lié"
+  "learning.related": "Lire l'article lié",
+  "lang.label": "Langue"
 }
