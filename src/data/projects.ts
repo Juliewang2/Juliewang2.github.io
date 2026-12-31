@@ -35,12 +35,12 @@ export const projects: Project[] = [
       ],
     },
     fr: {
-      title: "HonestDesk, un modèle de support client qui n'invente plus de coordonnées",
+      title: "HonestDesk, un assistant client qui n’invente plus de coordonnées",
       date: "Déc. 2026",
       points: [
-        "Fine-tuning LoRA et QLoRA de Qwen2.5-0.5B sur un GPU portable de 4 Go, à partir de conversations publiques de support client.",
-        "Les réponses contenant un numéro, un e-mail ou une URL inventés passent de 4,5 % à 0 % sur 200 nouvelles questions, et de 12 % à 0 % sur 100 questions dont l'intention est absente de l'entraînement (version LoRA).",
-        "Déploiement avec vLLM derrière une passerelle FastAPI et suivi de la latence : aucune erreur à 16 requêtes simultanées, latence p95 de 3,0 s.",
+        "Fine-tuning LoRA et QLoRA de Qwen2.5-0.5B sur la carte graphique d’un ordinateur portable (4 Go), à partir de conversations publiques de service client.",
+        "La part de réponses contenant un numéro, un e-mail ou une URL inventés passe de 4,5 % à 0 % sur 200 nouvelles questions, et de 12 % à 0 % sur 100 questions d’un type jamais vu à l’entraînement (version LoRA).",
+        "Déploiement avec vLLM derrière une passerelle FastAPI et suivi de la latence : aucune erreur à 16 requêtes simultanées, latence p95 de 3,0 s.",
       ],
     },
     zh: {
@@ -69,12 +69,12 @@ export const projects: Project[] = [
       ],
     },
     fr: {
-      title: 'Questions-réponses sur des documents PDF (RAG)',
-      date: 'Août – déc. 2025',
+      title: "Questions-réponses sur des documents PDF (RAG)",
+      date: "Août – déc. 2025",
       points: [
-        'Réponses en streaming, conversations multi-tours, OCR pour les PDF numérisés et citations précises des sources (à la page).',
-        'Recherche hybride combinant recherche dense (FAISS) et sparse (BM25), fusion par Reciprocal Rank Fusion et reranking par LLM.',
-        "Framework d'évaluation : sur un benchmark de 449 pages, Hit@4 passe de 0,81 à 0,94 et le MRR progresse de 25 % par rapport à une recherche uniquement vectorielle.",
+        "Réponses affichées en continu, conversations suivies, OCR pour les PDF numérisés et sources citées à la page près.",
+        "Recherche hybride, sémantique (FAISS) et par mots-clés (BM25), dont les résultats sont fusionnés par Reciprocal Rank Fusion puis reclassés par un LLM.",
+        "Évaluation : sur un benchmark de 449 pages, Hit@4 passe de 0,81 à 0,94 et le MRR progresse de 25 % par rapport à une recherche uniquement vectorielle.",
       ],
     },
     zh: {
@@ -103,12 +103,12 @@ export const projects: Project[] = [
       ],
     },
     fr: {
-      title: "PatentLens, un serveur MCP multi-tenant pour la recherche de brevets",
+      title: "PatentLens, un serveur MCP multi-client pour la recherche de brevets",
       date: "Déc. 2026",
       points: [
-        "Permet à un agent LLM de rechercher brevets, marques et dessins via quatre outils MCP, avec une recherche hybride (pgvector et plein texte, fusion par RRF).",
-        "Isolation des clients assurée dans la base par la row-level security de PostgreSQL : sans client défini, aucune ligne n'est renvoyée.",
-        "Les textes récupérés sont filtrés contre l'injection de prompt. Déploiement sur Kubernetes, 28 tests unitaires et une CI qui déploie sur un cluster de test.",
+        "Permet à un agent LLM de rechercher brevets, marques et dessins via quatre outils MCP, grâce à une recherche hybride (vecteurs et texte intégral, fusionnés par RRF).",
+        "Les données de chaque client sont isolées dans la base elle-même, par la sécurité au niveau des lignes de PostgreSQL : si aucun client n’est défini, aucune ligne n’est renvoyée.",
+        "Les textes trouvés sont analysés pour repérer les injections de prompt. Déploiement sur Kubernetes, 28 tests unitaires et intégration continue sur un cluster de test.",
       ],
     },
     zh: {
@@ -137,12 +137,12 @@ export const projects: Project[] = [
       ],
     },
     fr: {
-      title: 'Juci, un agent de programmation',
-      date: '2026',
+      title: "Juci, un agent de programmation",
+      date: "2026",
       points: [
-        "Boucle d'agent selon le paradigme ReAct (raisonnement, action, observation), basée sur l'architecture de SWE-agent / mini-SWE-agent.",
-        'Outils de gestion de fichiers et de recherche de code, inspirés de la documentation de Claude Code.',
-        "Demande confirmation avant d'exécuter une commande, peut travailler dans un bac à sable Docker et consulte la documentation locale des langages avant de deviner.",
+        "Boucle d’agent selon le paradigme ReAct (raisonnement, action, observation), basée sur l’architecture de SWE-agent / mini-SWE-agent.",
+        "Outils de modification de fichiers et de recherche dans le code, inspirés de la documentation de Claude Code.",
+        "Demande confirmation avant d’exécuter une commande, peut travailler dans un environnement Docker isolé et consulte la documentation des langages plutôt que de deviner.",
       ],
     },
     zh: {
@@ -170,11 +170,11 @@ export const projects: Project[] = [
       ],
     },
     fr: {
-      title: 'Classification de logs par IA générative',
-      date: 'Avr. – juin 2026',
+      title: "Classification de journaux système par IA générative",
+      date: "Avr. – juin 2026",
       points: [
-        'Moteur hybride de classification de journaux système : règles regex, embeddings BERT avec régression logistique, et un LLM (DeepSeek R1) pour les cas les plus difficiles.',
-        "API de prédiction en temps réel (FastAPI) et pipeline NLP qui étiquette et regroupe de grandes quantités de logs à partir d'un fichier CSV.",
+        "Moteur hybride de classification de journaux système : expressions régulières, représentations BERT avec régression logistique, et un LLM (DeepSeek R1) pour les cas les plus difficiles.",
+        "API de prédiction en temps réel (FastAPI) et chaîne de traitement NLP qui étiquette et regroupe de grands volumes de journaux à partir d’un fichier CSV.",
       ],
     },
     zh: {
@@ -201,11 +201,11 @@ export const projects: Project[] = [
       ],
     },
     fr: {
-      title: "Prototype d'audit et de gouvernance de données d'entreprise",
-      date: 'Déc. 2026',
+      title: "Prototype d’audit et de gouvernance de données d’entreprise",
+      date: "Déc. 2026",
       points: [
-        'Ingestion de trois sources simulées (SharePoint au format Microsoft Graph, SAP PS en OData, serveur de fichiers) dans un catalogue SQL unifié ; 10 règles de qualité détectent 45 anomalies.',
-        "Graphe RDF et recherche hybride filtrée par droits d'accès : l'index gouverné renvoie la version validée, là où un index naïf renvoie une version provisoire et un devis confidentiel.",
+        "Ingestion de trois sources simulées (SharePoint au format Microsoft Graph, SAP PS en OData, serveur de fichiers) dans un catalogue SQL unifié ; 10 règles de qualité détectent 45 anomalies.",
+        "Graphe RDF et recherche hybride filtrée par droits d’accès : l’index contrôlé renvoie la version validée, alors qu’un index simple renvoie un brouillon et un devis confidentiel.",
       ],
     },
     zh: {
@@ -232,11 +232,11 @@ export const projects: Project[] = [
       ],
     },
     fr: {
-      title: "Pipeline d'historique des opportunités Salesforce",
-      date: '2026',
+      title: "Pipeline d’historique des opportunités Salesforce",
+      date: "2026",
       points: [
-        'Architecture médaillon (bronze / silver / gold), SCD de type 2 idempotent et contrôles de qualité avec mise en quarantaine.',
-        'Instantanés quotidiens reconstruits pour Power BI, conçus pour Microsoft Fabric (Lakehouse, Delta) et validés par des tests de bout en bout.',
+        "Architecture médaillon (bronze / silver / gold), SCD de type 2 idempotent et contrôles de qualité avec mise en quarantaine.",
+        "Historique quotidien reconstruit pour Power BI, conçu pour Microsoft Fabric (Lakehouse, Delta) et validé par des tests de bout en bout.",
       ],
     },
     zh: {
@@ -267,9 +267,9 @@ export const projects: Project[] = [
       title: "Reproduction de Persona Vectors",
       date: "Déc. 2026",
       points: [
-        "Reproduction d'une méthode qui empêche un modèle de langage d'apprendre à halluciner pendant le fine-tuning, et test d'une amélioration possible.",
-        "Appliquée à toutes les couches, elle ramène le score d'hallucination de 99,5 à 8,5 (18,7 avant fine-tuning) : il restait peu à améliorer.",
-        "Observation annexe : après un fine-tuning normal, MMLU ne perd qu'environ 2 points, alors que les bonnes réponses sur TriviaQA chutent de 54 % à 21 %.",
+        "Reproduction d’une méthode qui empêche un modèle de langage d’apprendre à halluciner pendant le fine-tuning, et étude d’une amélioration possible.",
+        "Appliquée à toutes les couches, elle ramène le score d’hallucination de 99,5 à 8,5 (18,7 avant fine-tuning) : il restait donc peu à améliorer.",
+        "Observation annexe : après un fine-tuning normal, MMLU ne perd qu’environ 2 points, alors que les bonnes réponses sur TriviaQA chutent de 54 % à 21 %.",
       ],
     },
     zh: {
@@ -297,11 +297,11 @@ export const projects: Project[] = [
       ],
     },
     fr: {
-      title: 'Mini-GraphBench',
-      date: '2026',
+      title: "Mini-GraphBench",
+      date: "2026",
       points: [
-        'Une expérience légère qui teste si les LLM comme GPT-4o-mini comprennent vraiment les structures de graphes, ou font seulement de la correspondance de motifs dans le texte.',
-        "135 essais : trois tâches sur les graphes, trois façons d'écrire le graphe en texte et trois styles de prompt. Reproduction simplifiée inspirée de GraphOmni (ICLR 2026).",
+        "Une petite expérience pour savoir si des LLM comme GPT-4o-mini comprennent vraiment la structure d’un graphe, ou s’ils ne font que repérer des motifs dans le texte.",
+        "135 essais : trois tâches sur les graphes, trois façons d’écrire le graphe en texte et trois formulations de la consigne. Reproduction simplifiée inspirée de GraphOmni (ICLR 2026).",
       ],
     },
     zh: {
@@ -329,11 +329,11 @@ export const projects: Project[] = [
       ],
     },
     fr: {
-      title: "Serveur MCP d'agenda",
+      title: "Serveur MCP pour agenda",
       date: "Déc. 2026",
       points: [
-        "Permet à un assistant IA de consulter un agenda, de réserver, déplacer ou annuler des rendez-vous, sans jamais voir les données d'un autre client.",
-        "Jetons signés, droits par outil, confirmation en deux temps avant une annulation, limitation de débit et journal d'audit.",
+        "Permet à un assistant IA de consulter un agenda, de réserver, déplacer ou annuler des rendez-vous, sans jamais voir les données d’un autre client.",
+        "Jetons signés, droits par outil, confirmation en deux temps avant une annulation, limitation du nombre de requêtes et journal d’audit.",
         "20 tests, dont des tests de bout en bout avec un vrai client MCP en HTTP.",
       ],
     },
@@ -365,8 +365,8 @@ export const projects: Project[] = [
       title: "Chatbot de commande de repas",
       date: "Oct. 2026",
       points: [
-        "Le client passe, modifie et suit sa commande en langage naturel depuis une fenêtre de chat sur le site d'un restaurant.",
-        "Dialogflow détecte l'intention, un webhook FastAPI traite la commande et MySQL l'enregistre.",
+        "Le client passe, modifie et suit sa commande en langage naturel depuis une fenêtre de chat sur le site d’un restaurant.",
+        "Dialogflow détecte l’intention, un webhook FastAPI traite la commande et MySQL l’enregistre.",
       ],
     },
     zh: {
@@ -392,10 +392,10 @@ export const projects: Project[] = [
       ],
     },
     fr: {
-      title: "Serveur MCP de transcription YouTube",
+      title: "Serveur MCP pour transcriptions YouTube",
       date: "Juin 2026",
       points: [
-        "Deux outils MCP qui fournissent à un agent IA la transcription d'une vidéo YouTube, avec ou sans horodatage, dans la langue choisie.",
+        "Deux outils MCP qui fournissent à un agent IA la transcription d’une vidéo YouTube, avec ou sans horodatage, dans la langue choisie.",
       ],
     },
     zh: {
@@ -423,7 +423,7 @@ export const projects: Project[] = [
       title: "Pipeline de traitement EDI",
       date: "Mars 2026",
       points: [
-        "Simulation d'échanges de données logistiques : une API REST reçoit des fichiers XML, JSON ou CSV, puis un pipeline ETL multi-thread les valide, les transforme et les stocke en SQL.",
+        "Simulation d’échanges de données logistiques : une API REST reçoit des fichiers XML, JSON ou CSV, puis un pipeline ETL multithread les valide, les transforme et les stocke en SQL.",
       ],
     },
     zh: {
@@ -448,10 +448,10 @@ export const projects: Project[] = [
       ],
     },
     fr: {
-      title: "Analyseur de logs Apache",
+      title: "Analyseur de journaux Apache",
       date: "Début 2026",
       points: [
-        "Outil en ligne de commande qui classe les pages les plus consultées d'un log Apache et exporte le graphe de navigation entre les pages, avec filtres par heure et par type de fichier.",
+        "Outil en ligne de commande qui classe les pages les plus consultées d’un journal Apache et exporte le graphe de navigation entre les pages, avec filtres par heure et par type de fichier.",
       ],
     },
     zh: {
@@ -479,7 +479,7 @@ export const projects: Project[] = [
       title: "Catalogue et recherche de trajets",
       date: "Début 2026",
       points: [
-        "Application console qui enregistre des trajets directs ou à étapes entre villes, liste tous les itinéraires possibles et trouve le plus court avec l'algorithme de Dijkstra.",
+        "Application console qui enregistre des trajets directs ou à étapes entre villes, liste tous les itinéraires possibles et trouve le plus court avec l’algorithme de Dijkstra.",
       ],
     },
     zh: {
@@ -505,11 +505,11 @@ export const projects: Project[] = [
       ],
     },
     fr: {
-      title: "Conception d'une base de données distribuée",
+      title: "Conception d’une base de données distribuée",
       date: "Début 2026",
       points: [
-        "Répartition de la base centralisée d'une entreprise fictive sur plusieurs sites : fragmentation horizontale, synonymes et vues qui masquent l'emplacement des données.",
-        "Des triggers garantissent l'intégrité référentielle entre sites et des vues matérialisées répliquent les tables partagées. Équipe de quatre ; le dépôt contient le rapport.",
+        "Répartition de la base centralisée d’une entreprise fictive sur plusieurs sites : fragmentation horizontale, synonymes et vues qui masquent l’emplacement des données.",
+        "Des déclencheurs garantissent l’intégrité référentielle entre sites et des vues matérialisées répliquent les tables partagées. Projet à quatre ; le dépôt contient le rapport.",
       ],
     },
     zh: {
@@ -536,11 +536,11 @@ export const projects: Project[] = [
       ],
     },
     fr: {
-      title: "Jeu de l’Awalé",
+      title: "Jeu d’awalé",
       date: "Nov. 2026",
       points: [
-        "Version à deux joueurs du jeu traditionnel africain, jouable dans le terminal. Réalisée à deux.",
-        "Un serveur TCP pour discuter et défier d'autres joueurs en ligne est encore en cours de développement.",
+        "Version à deux joueurs de ce jeu traditionnel africain, jouable dans le terminal. Projet en binôme.",
+        "Un serveur TCP pour discuter et défier d’autres joueurs en ligne est encore en cours de développement.",
       ],
     },
     zh: {
@@ -570,8 +570,8 @@ export const projects: Project[] = [
       title: "IA pour le jeu de Nim",
       date: "Déc. 2026",
       points: [
-        "Chacun prend à son tour 1 à 3 bâtons, et celui qui prend le dernier perd. L'IA choisit son coup par une recherche minimax, limitée à une profondeur de 7.",
-        "Des prédicats comparent les taux de victoire des joueurs minimax et aléatoire sur de nombreuses parties. Équipe de cinq.",
+        "Chacun prend à son tour 1 à 3 bâtons, et celui qui prend le dernier perd. L’IA choisit son coup par une recherche minimax, limitée à une profondeur de 7.",
+        "Le programme compare aussi les taux de victoire de l’IA et d’un joueur aléatoire sur de nombreuses parties. Projet à cinq.",
       ],
     },
     zh: {
@@ -597,10 +597,10 @@ export const projects: Project[] = [
       ],
     },
     fr: {
-      title: "Inscription de clients en Java",
+      title: "Gestion de clients en Java",
       date: "Mars 2026",
       points: [
-        "Projet de cours sur l'architecture en couches : console, service, accès aux données et base de données sont séparés. Inscription et liste des clients, avec un e-mail de confirmation simulé.",
+        "Projet de cours sur l’architecture en couches : console, service, accès aux données et base de données sont séparés. Inscription et liste des clients, avec un e-mail de confirmation simulé.",
       ],
     },
     zh: {
@@ -628,7 +628,7 @@ export const projects: Project[] = [
       title: "Catalogue de trajets, première version",
       date: "Janv. 2026",
       points: [
-        "La première version du catalogue de trajets, construite sur une liste chaînée écrite à la main avec gestion manuelle de la mémoire, sans la bibliothèque standard.",
+        "La première version du catalogue de trajets, avec une liste chaînée et une gestion de la mémoire écrites à la main, sans les conteneurs de la bibliothèque standard.",
       ],
     },
     zh: {

@@ -1,6 +1,7 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import { t, langs, type Lang } from '../../../i18n';
+import { tag } from '../../../i18n/tags';
 import { posts, readingTime } from '../../../data/posts';
 
 export const getStaticPaths = () =>
@@ -19,7 +20,7 @@ const p = post[lang];
       <h1>{p.title}</h1>
       <p class="subtitle">{p.subtitle}</p>
       <p class="meta">Jiayi Wang · {p.date} · {readingTime(p)} {tr('notes.minutes')}</p>
-      <ul class="tags">{post.tags.map((tag) => <li>{tag}</li>)}</ul>
+      <ul class="tags">{post.tags.map((name) => <li>{tag(lang, name)}</li>)}</ul>
     </header>
     <p class="lead">{p.summary}</p>
     {p.sections.map((section) => (

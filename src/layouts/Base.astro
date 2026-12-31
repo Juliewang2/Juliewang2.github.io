@@ -1,5 +1,7 @@
 ---
 import '../styles/global.css';
+import inter from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import mono from '@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2?url';
 import { t, langLabels, switchPath, langs, type Lang } from '../i18n';
 
 interface Props {
@@ -28,6 +30,8 @@ const current = (href: string) => href === `/${lang}/` ? path.replace(/\/?$/, '/
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" as="font" type="font/woff2" href={inter} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={mono} crossorigin />
     <title>{pageTitle}</title>
     <meta name="description" content={description ?? tr('site.description')} />
     {langs.map((l) => <link rel="alternate" hreflang={l} href={new URL(switchPath(path, l), Astro.site)} />)}

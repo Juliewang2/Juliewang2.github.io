@@ -1,5 +1,6 @@
 ---
 import { t, type Lang } from '../i18n';
+import { tag } from '../i18n/tags';
 import type { Project } from '../data/projects';
 
 interface Props {
@@ -17,7 +18,7 @@ const p = project[lang];
     <span class="meta">{p.date}</span>
   </header>
   <ul class="tags" aria-label="Tech stack">
-    {project.stack.map((s) => <li>{s}</li>)}
+    {project.stack.map((s) => <li>{tag(lang, s)}</li>)}
   </ul>
   <ul class="points">
     {p.points.map((pt) => <li>{pt}</li>)}
