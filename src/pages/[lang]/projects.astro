@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import { t, langPaths, type Lang } from '../../i18n';
-import { projects } from '../../data/projects';
+import { projects, categories } from '../../data/projects';
 import { links } from '../../data/profile';
 
 export const getStaticPaths = langPaths;
@@ -15,11 +15,24 @@ const tr = t(lang);
   <p class="eyebrow">$ ls ~/projects</p>
   <h1>{tr('projects.title')}</h1>
   <p class="lede">{tr('projects.intro')}</p>
-  {projects.map((project) => <ProjectCard lang={lang} project={project} />)}
+  <nav class="jump" aria-label={tr('projects.topics')}>
+    {categories.map((c) => (
+      <a class="button-ghost" href={`#${c}`}>{tr(`projects.cat.${c}`)} <span class="count">{projects.filter((p) => p.category === c).length}</span></a>
+    ))}
+  </nav>
+  {categories.map((c, i) => (
+    <section id={c}>
+      <h2 class="section-title"><span class="index">{String(i + 1).padStart(2, '0')}</span>{tr(`projects.cat.${c}`)}</h2>
+      {projects.filter((p) => p.category === c).map((project) => <ProjectCard lang={lang} project={project} />)}
+    </section>
+  ))}
   <a class="button-ghost" href={`${links.github}?tab=repositories`}>{tr('projects.more')} →</a>
 </Base>
 
 <style>
   h1 { font-size: clamp(2rem, 6vw, 2.8rem); margin: 0 0 var(--space-2); }
-  .lede { color: var(--color-muted); margin-bottom: var(--space-5); }
+  .lede { color: var(--color-muted); margin-bottom: var(--space-4); }
+  .jump { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .count { color: var(--color-muted); }
+  section { scroll-margin-top: 5rem; }
 </style>

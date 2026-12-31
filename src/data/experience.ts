@@ -90,9 +90,9 @@ export const languages = {
 };
 
 export const skills = [
-  { en: 'Languages', fr: 'Langages', items: 'Python, Java, C/C++, SQL, JavaScript, R' },
+  { en: 'Languages', fr: 'Langages', items: 'Python, Java, C/C++, C#, SQL, JavaScript, R' },
   { en: 'NLP & Machine Learning', fr: 'NLP & Machine Learning', items: 'scikit-learn, PyTorch, spaCy, NLTK, Gensim, embeddings, NER, model evaluation' },
-  { en: 'LLM & Generative AI', fr: 'LLM & IA générative', items: 'Transformers, BERT, Qwen, DeepSeek, RAG, GraphRAG, LangChain, LangGraph, fine-tuning, reranking' },
-  { en: 'Retrieval', fr: "Recherche d'information", items: 'FAISS, BM25, hybrid search, Reciprocal Rank Fusion, dense & sparse retrieval' },
-  { en: 'Data & development', fr: 'Data & développement', items: 'SQL, MySQL, PySpark, FastAPI, Docker, Pytest, Git, REST APIs, Linux' },
+  { en: 'LLM & Generative AI', fr: 'LLM & IA générative', items: 'Transformers, BERT, Qwen, DeepSeek, RAG, GraphRAG, LangChain, LangGraph, fine-tuning (LoRA, QLoRA), vLLM, MCP, reranking' },
+  { en: 'Retrieval', fr: "Recherche d'information", items: 'FAISS, pgvector, BM25, hybrid search, Reciprocal Rank Fusion, dense & sparse retrieval' },
+  { en: 'Data & development', fr: 'Data & développement', items: 'SQL, MySQL, PostgreSQL, PySpark, FastAPI, ASP.NET Core, Docker, Kubernetes, Prometheus, Grafana, Pytest, Git, REST APIs, Linux' },
 ];

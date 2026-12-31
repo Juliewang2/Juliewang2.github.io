@@ -3,12 +3,14 @@ import Base from '../../layouts/Base.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import { t, langPaths, type Lang } from '../../i18n';
 import { projects } from '../../data/projects';
+import { posts } from '../../data/posts';
 import { links } from '../../data/profile';
 
 export const getStaticPaths = langPaths;
 
 const lang = Astro.params.lang as Lang;
 const tr = t(lang);
+const latest = posts[0];
 ---
 
 <Base lang={lang}>
@@ -33,6 +35,16 @@ const tr = t(lang);
     {projects.filter((p) => p.featured).map((project) => <ProjectCard lang={lang} project={project} />)}
     <a class="button-ghost" href={`/${lang}/projects/`}>{tr('home.allProjects')} →</a>
   </section>
+
+  <section>
+    <h2 class="section-title"><span class="index">02</span>{tr('home.latestPost')}</h2>
+    <article class="card">
+      <h3 class="post-title"><a href={`/${lang}/blog/${latest.slug}/`}>{latest[lang].title}</a></h3>
+      <p class="meta">{latest[lang].date}</p>
+      <p class="post-summary">{latest[lang].summary}</p>
+    </article>
+    <a class="button-ghost" href={`/${lang}/blog/`}>{tr('notes.back')} →</a>
+  </section>
 </Base>
 
 <style>
@@ -46,5 +58,7 @@ const tr = t(lang);
   .status-head { display: flex; align-items: center; gap: var(--space-2); font-family: var(--font-mono); font-size: 0.85rem; color: #34d399; margin-bottom: var(--space-2) !important; }
   .dot { width: 8px; height: 8px; border-radius: 50%; background: #34d399; box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.6); animation: pulse 2s infinite; }
   @keyframes pulse { 70% { box-shadow: 0 0 0 8px rgba(52, 211, 153, 0); } 100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); } }
+  .post-title { margin: 0; font-size: 1.2rem; }
+  .post-summary { margin: var(--space-2) 0 0; color: #c7cede; }
   .contact { display: flex; flex-wrap: wrap; gap: var(--space-3); padding: 0; margin: 0; list-style: none; }
 </style>

@@ -14,7 +14,7 @@
   "home.allProjects": "All projects",
   "home.contact": "Contact",
   "projects.title": "Projects",
-  "projects.intro": "Selected projects in AI, retrieval and data engineering. More on GitHub.",
+  "projects.intro": "Projects in LLM applications, research, data engineering and C++. More on GitHub.",
   "projects.code": "Source code",
   "projects.more": "All repositories on GitHub",
   "experience.title": "Experience",
@@ -34,5 +34,11 @@
   "experience.associations": "Associations and volunteering",
   "experience.events": "Conferences and events",
   "notes.minutes": "min read",
-  "footer.text": "© 2026 Jiayi Wang"
+  "footer.text": "© 2026 Jiayi Wang",
+  "home.latestPost": "Latest post",
+  "projects.topics": "Topics",
+  "projects.cat.llm": "LLM applications and agents",
+  "projects.cat.research": "Research and evaluation",
+  "projects.cat.data": "Data engineering",
+  "projects.cat.systems": "C++ projects"
 }

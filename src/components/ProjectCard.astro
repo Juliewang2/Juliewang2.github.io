@@ -1,10 +1,10 @@
 ---
 import { t, type Lang } from '../i18n';
-import type { projects } from '../data/projects';
+import type { Project } from '../data/projects';
 
 interface Props {
   lang: Lang;
-  project: (typeof projects)[number];
+  project: Project;
 }
 
 const { lang, project } = Astro.props;
@@ -22,7 +22,10 @@ const p = project[lang];
   <ul class="points">
     {p.points.map((pt) => <li>{pt}</li>)}
   </ul>
-  <a class="code-link" href={project.repo}>&lt;/&gt; {t(lang)('projects.code')} ↗</a>
+  <div class="links">
+    {project.repo && <a class="code-link" href={project.repo}>&lt;/&gt; {t(lang)('projects.code')} ↗</a>}
+    {project.post && <a class="code-link" href={`/${lang}/blog/${project.post}/`}>{t(lang)('notes.read')} →</a>}
+  </div>
 </article>
 
 <style>
@@ -32,5 +35,6 @@ const p = project[lang];
   .points { padding-left: 1.1rem; margin: 0 0 var(--space-3); color: #c7cede; }
   .points li { margin-bottom: var(--space-1); }
   .points li::marker { color: var(--color-accent); }
+  .links { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); }
   .code-link { font-family: var(--font-mono); font-size: 0.85rem; text-decoration: none; }
 </style>
