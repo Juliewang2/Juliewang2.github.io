@@ -367,4 +367,115 @@ export const projects: Project[] = [
       ],
     },
   },
+  {
+    id: 'distributed-db',
+    category: 'data',
+    featured: false,
+    repo: gh('SGBD_SQL_PLSQL'),
+    stack: ["SQL", "PL/SQL", "Distributed databases"],
+    en: {
+      title: "Distributed database design",
+      date: "Early 2026",
+      points: [
+        "Split the central database of a fictional company across sites: horizontal fragmentation, synonyms and views that hide where the data is stored.",
+        "Triggers keep references valid between sites, and materialized views replicate shared tables. Team of four; the repository contains the report.",
+      ],
+    },
+    fr: {
+      title: "Conception d'une base de données distribuée",
+      date: "Début 2026",
+      points: [
+        "Répartition de la base centralisée d'une entreprise fictive sur plusieurs sites : fragmentation horizontale, synonymes et vues qui masquent l'emplacement des données.",
+        "Des triggers garantissent l'intégrité référentielle entre sites et des vues matérialisées répliquent les tables partagées. Équipe de quatre ; le dépôt contient le rapport.",
+      ],
+    },
+  },
+  {
+    id: 'awale',
+    category: 'systems',
+    featured: false,
+    repo: gh('GameAval-'),
+    stack: ["C", "TCP sockets", "Make"],
+    en: {
+      title: "Awalé board game",
+      date: "Nov 2026",
+      points: [
+        "Two-player version of the traditional African game, played in the terminal. Made in a team of two.",
+        "A TCP server for chatting and challenging other players online is still in progress.",
+      ],
+    },
+    fr: {
+      title: "Jeu de l’Awalé",
+      date: "Nov. 2026",
+      points: [
+        "Version à deux joueurs du jeu traditionnel africain, jouable dans le terminal. Réalisée à deux.",
+        "Un serveur TCP pour discuter et défier d'autres joueurs en ligne est encore en cours de développement.",
+      ],
+    },
+  },
+  {
+    id: 'nim-prolog',
+    category: 'systems',
+    featured: false,
+    repo: gh('PrologProjet'),
+    stack: ["Prolog", "Minimax", "Game AI"],
+    en: {
+      title: "AI for the game of Nim",
+      date: "Dec 2026",
+      points: [
+        "Players take 1 to 3 sticks in turn, and whoever takes the last one loses. The AI chooses its move with a minimax search, limited to a depth of 7.",
+        "Includes functions to compare the win rates of minimax and random players over many games. Team of five.",
+      ],
+    },
+    fr: {
+      title: "IA pour le jeu de Nim",
+      date: "Déc. 2026",
+      points: [
+        "Chacun prend à son tour 1 à 3 bâtons, et celui qui prend le dernier perd. L'IA choisit son coup par une recherche minimax, limitée à une profondeur de 7.",
+        "Des prédicats comparent les taux de victoire des joueurs minimax et aléatoire sur de nombreuses parties. Équipe de cinq.",
+      ],
+    },
+  },
+  {
+    id: 'java-clients',
+    category: 'systems',
+    featured: false,
+    repo: gh('System-of-Inscription-Java-'),
+    stack: ["Java", "JPA (EclipseLink)", "MariaDB", "Maven"],
+    en: {
+      title: "Customer registration in Java",
+      date: "Mar 2026",
+      points: [
+        "Course project in layered architecture: console, service, data access and database are kept separate. Registers and lists customers, with a simulated confirmation e-mail.",
+      ],
+    },
+    fr: {
+      title: "Inscription de clients en Java",
+      date: "Mars 2026",
+      points: [
+        "Projet de cours sur l'architecture en couches : console, service, accès aux données et base de données sont séparés. Inscription et liste des clients, avec un e-mail de confirmation simulé.",
+      ],
+    },
+  },
+  {
+    id: 'route-planner-v1',
+    category: 'systems',
+    featured: false,
+    repo: gh('ProjetTrajet'),
+    stack: ["C++", "OOP", "Linked list"],
+    en: {
+      title: "Route catalogue, first version",
+      date: "Jan 2026",
+      points: [
+        "The first version of the route catalogue, built on a hand-written linked list with manual memory management instead of the standard library.",
+      ],
+    },
+    fr: {
+      title: "Catalogue de trajets, première version",
+      date: "Janv. 2026",
+      points: [
+        "La première version du catalogue de trajets, construite sur une liste chaînée écrite à la main avec gestion manuelle de la mémoire, sans la bibliothèque standard.",
+      ],
+    },
+  },
 ];

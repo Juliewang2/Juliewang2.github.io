@@ -14,7 +14,7 @@
   "home.allProjects": "All projects",
   "home.contact": "Contact",
   "projects.title": "Projects",
-  "projects.intro": "Projects in LLM applications, research, data engineering and C++. More on GitHub.",
+  "projects.intro": "Projects in LLM applications, research, data engineering and programming.",
   "projects.code": "Source code",
   "projects.more": "All repositories on GitHub",
   "experience.title": "Experience",
@@ -40,5 +40,5 @@
   "projects.cat.llm": "LLM applications and agents",
   "projects.cat.research": "Research and evaluation",
   "projects.cat.data": "Data engineering",
-  "projects.cat.systems": "C++ projects"
+  "projects.cat.systems": "Programming projects"
 }

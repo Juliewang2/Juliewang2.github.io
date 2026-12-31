@@ -90,7 +90,7 @@ export const languages = {
 };
 
 export const skills = [
-  { en: 'Languages', fr: 'Langages', items: 'Python, Java, C/C++, C#, SQL, JavaScript, R' },
+  { en: 'Languages', fr: 'Langages', items: 'Python, Java, C/C++, C#, SQL, PL/SQL, JavaScript, R, Prolog' },
   { en: 'NLP & Machine Learning', fr: 'NLP & Machine Learning', items: 'scikit-learn, PyTorch, spaCy, NLTK, Gensim, embeddings, NER, model evaluation' },
   { en: 'LLM & Generative AI', fr: 'LLM & IA générative', items: 'Transformers, BERT, Qwen, DeepSeek, RAG, GraphRAG, LangChain, LangGraph, fine-tuning (LoRA, QLoRA), vLLM, MCP, reranking' },
   { en: 'Retrieval', fr: "Recherche d'information", items: 'FAISS, pgvector, BM25, hybrid search, Reciprocal Rank Fusion, dense & sparse retrieval' },
