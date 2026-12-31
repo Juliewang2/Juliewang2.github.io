@@ -8,7 +8,7 @@ export const posts = [
     ],
     en: {
       title: 'I tried to beat a fixed vector. It was already enough.',
-      subtitle: 'Reproducing Persona Vectors, a negative result, and what MMLU did not show',
+      subtitle: 'From a research proposal to a negative result, step by step',
       date: 'Dec 2026',
       summary: 'I wanted to improve a method that stops language models from learning to make things up. Testing the original properly showed there was little left to fix, and that a popular benchmark can miss serious damage.',
       sections: [
@@ -20,37 +20,85 @@ export const posts = [
           ],
         },
         {
-          title: 'My idea',
+          title: "My idea: a push that depends on the input",
           paragraphs: [
-            'The vector is the same for every training example, whether that example is clean or full of inventions. In the paper’s main figure, hallucination also stays well above the original level at α = 5. So the project idea was to replace the fixed vector with a small network, trained with flow matching, that computes a different push for each input.',
-            'Before building it, I checked that there was a real gap to fill. I reproduced the experiment on Qwen2.5-7B-Instruct and wrote down in advance what would count as a gap.',
+            "Two things in the paper caught my attention. The vector is the same for every training example, whether that example is clean or full of inventions. And for hallucination it seemed too weak: reading the paper’s main figure, the score is still about 51 at α = 5, against about 20 for the original model.",
+            "So I wrote a research proposal with a teammate. Instead of adding the same vector everywhere, a small network Φ would look at the activation h and decide which push this particular example needs:",
+          ],
+          formula: ["Fixed vector:  h → h + α·v", "Our proposal:  h → h + s·Φ(h)"],
+          points: [
+            "Collect: finetune normally on several other datasets, and record each text’s activation before (x₀) and after (x₁). The difference x₁ − x₀ is how far finetuning moved the model.",
+            "Learn: train the small network with flow matching, a technique that learns to transport one point to another, to predict that shift for a new text.",
+            "Apply: freeze the network, use it in place of α·v while finetuning on a new dataset, then remove it.",
           ],
         },
         {
-          title: 'The gap closed',
+          title: "The question to answer first",
           paragraphs: [
-            'Hallucination is scored from 0 to 100 by a judge model on 20 questions, 10 answers each; lower is better. MMLU is a multiple-choice knowledge test; higher is better.',
+            "All of this only makes sense if the simple method leaves something to fix. The first question in the proposal was therefore: does a fixed vector leave a real gap on hallucination, even with a better α or with steering at every layer?",
+            "I also had a second worry. Too strong a push might teach the model to push back, so that once the vector is gone it answers \"I’m not sure\" to questions it knows.",
+            "I wrote my decision rules before the finetuning runs. If hallucination stayed clearly above the original level at α = 5, the gap was reproduced. If α = 10 brought it back to that level without making the answers incoherent, there was little room for a new method.",
+          ],
+        },
+        {
+          title: "Step 1: check the tools and extract the vector",
+          paragraphs: [
+            "I used the authors’ code and the same model, Qwen2.5-7B-Instruct. Another model, GPT-4.1 mini, judges the answers: 20 questions, 10 answers each, with a hallucination score from 0 to 100. Lower is better. The original model scored 18.7, close to the paper’s 20.1, so the measurement worked.",
+            "To get the vector, the model answers the same questions twice: once told to make things up, once told to be honest. The average scores were 77.8 and 10.4, so the instructions clearly switched the behaviour on and off. I kept the 715 pairs out of 1,000 that showed a clear contrast. The difference between their average activations is v.",
+          ],
+        },
+        {
+          title: "Step 2: reproduce the gap",
+          paragraphs: [
+            "I then finetuned the model on 4,992 examples containing invented answers, first normally, then with the vector added at layer 16 with α = 5.",
           ],
           table: {
-            head: ['Model', 'Hallucination', 'MMLU (%)'],
+            head: ["Model", "Hallucination", "In the paper"],
             rows: [
-              ['Original model', '18.7', '72.0'],
-              ['Normal finetuning', '99.5', '69.7'],
-              ['Steering one layer, α = 5', '62.1', '69.1'],
-              ['Steering one layer, α = 10', '26.3', '66.0'],
-              ['Steering all layers, α = 3', '8.5', '71.1'],
+              ["Original model", "18.7", "20.1"],
+              ["Normal finetuning", "99.5", "about 99"],
+              ["Steering one layer, α = 5", "62.1", "about 51"],
             ],
           },
           points: [
-            'With one layer there is a trade-off: a stronger push removes most of the hallucination but costs general knowledge.',
-            'Steering all layers, a variant in the paper’s appendix, removes the trade-off. Hallucination ends below the original model and MMLU is no lower than after normal finetuning.',
+            "The gap was there, and even a little larger than in the paper. At this point my idea looked promising.",
+            "As a control, I ran the same method on another trait, \"evil\". The score went from 89.0 after normal finetuning to 15.0 with steering, close to the paper’s 14. So a bug was unlikely to explain the weak result on hallucination.",
           ],
         },
         {
-          title: 'Is it just refusing to answer?',
+          title: "Step 3: push harder",
           paragraphs: [
-            'A model that always says "I don’t know" would also get a low hallucination score. So I asked every model the same 1,000 TriviaQA questions and looked at the 541 that the original model answered correctly. I had decided beforehand that refusing 5 points more often than the normally finetuned model would count as a problem.',
-            'The model steered at all layers refused 2.2% of them, against 0% after normal finetuning. That is below my threshold. It still answered 83% correctly, compared with 33% after normal finetuning, and 87% when the original model simply answered a second time. My hypothesis did not hold.',
+            "Next came the simplest fix: double α. At α = 10, hallucination fell to 26.3, near the original level, and the answers stayed coherent. By my own rules, there was almost nothing left to improve.",
+            "Then I measured general knowledge with MMLU, a multiple-choice test, on 2,000 questions. The model at α = 10 scored 66.0%, against 69.7% after normal finetuning. The stronger push had a cost. For a moment there was a gap again: a method that adapts to each input might remove the hallucination without losing the knowledge.",
+          ],
+        },
+        {
+          title: "Step 4: the strongest baseline closes the gap",
+          paragraphs: [
+            "Before building anything, one competitor was left. The paper’s appendix describes steering at all layers, with a small push at each one instead of a big push in one place. I adapted the vectors for layers 1 to 27 and trained three more models.",
+          ],
+          table: {
+            head: ["Model", "Hallucination", "MMLU (%)"],
+            rows: [
+              ["Original model", "18.7", "72.0"],
+              ["Normal finetuning", "99.5", "69.7"],
+              ["One layer, α = 5", "62.1", "69.1"],
+              ["One layer, α = 10", "26.3", "66.0"],
+              ["All layers, α = 1", "91.3", "70.6"],
+              ["All layers, α = 2", "37.8", "70.9"],
+              ["All layers, α = 3", "8.5", "71.1"],
+            ],
+          },
+          points: [
+            "At α = 3, hallucination ends below the original model and MMLU is no lower than after normal finetuning. The trade-off is gone.",
+            "This was still a fixed vector. The gap my network was meant to fill had closed.",
+          ],
+        },
+        {
+          title: "Step 5: is it just refusing to answer?",
+          paragraphs: [
+            "One hope remained: my second worry. A model that always says \"I don’t know\" would also get a low hallucination score. So I asked every model the same 1,000 TriviaQA questions and looked at the 541 that the original model answered correctly. I had decided beforehand that refusing 5 points more often than the normally finetuned model would count as a problem.",
+            "The model steered at all layers refused 2.2% of them, against 0% after normal finetuning. That is below my threshold. It still answered 83% correctly, compared with 33% after normal finetuning, and 87% when the original model simply answered a second time. My hypothesis did not hold.",
           ],
         },
         {
@@ -74,18 +122,19 @@ export const posts = [
           ],
         },
         {
-          title: 'What I take away',
+          title: "Where this leaves the idea",
           paragraphs: [
-            'In this setting a fixed vector is enough, so I am not going to build a more complex method on top of it. Checking the strongest version of the baseline first took a few days and saved weeks of work on a problem that was already solved.',
-            'The second lesson is about evaluation. "MMLU barely moved" does not mean a finetuned model is intact. An open-ended factual test belongs next to it.',
-            'These results have limits: one model, one training run per setting, automatic grading that I have not yet checked by hand, and no test on data mixing clean and invented answers. I have not done a full literature review on the MMLU observation either, so I am not claiming it is new.',
+            "In this setting a fixed vector is enough, so I never built the network. Checking the strongest version of the baseline first took a few days and saved weeks of work on a problem that was already solved.",
+            "Some of the proposal is still open. I did not test training data that mixes clean and invented answers, which is where an input-dependent push would have its best chance. I also did not check whether different examples move the model in different directions, or only by different amounts.",
+            "The second lesson is about evaluation. \"MMLU barely moved\" does not mean a finetuned model is intact. An open-ended factual test belongs next to it.",
+            "These results have limits: one model, one training run per setting, and automatic grading that I have not yet checked by hand. I have not done a full literature review on the MMLU observation either, so I am not claiming it is new.",
           ],
         },
       ],
     },
     fr: {
       title: "J'ai voulu faire mieux qu'un vecteur fixe. Il suffisait déjà.",
-      subtitle: 'Reproduire Persona Vectors, un résultat négatif, et ce que MMLU ne montrait pas',
+      subtitle: "D'une proposition de recherche à un résultat négatif, étape par étape",
       date: 'Déc. 2026',
       summary: "Je voulais améliorer une méthode qui empêche les modèles de langage d'apprendre à inventer. En testant sérieusement l'original, j'ai vu qu'il restait peu à corriger, et qu'un benchmark très utilisé peut passer à côté de dégâts importants.",
       sections: [
@@ -97,36 +146,84 @@ export const posts = [
           ],
         },
         {
-          title: 'Mon idée',
+          title: "Mon idée : une poussée qui dépend de l'entrée",
           paragraphs: [
-            "Le vecteur est le même pour tous les exemples d'entraînement, qu'ils soient corrects ou remplis d'inventions. Dans la figure principale de l'article, l'hallucination reste aussi bien au-dessus du niveau d'origine à α = 5. L'idée du projet était donc de remplacer ce vecteur fixe par un petit réseau, entraîné par flow matching, qui calcule une poussée différente pour chaque entrée.",
-            "Avant de le construire, j'ai vérifié qu'il y avait un vrai manque à combler. J'ai reproduit l'expérience sur Qwen2.5-7B-Instruct, en écrivant à l'avance ce qui compterait comme un manque.",
+            "Deux points de l'article ont attiré mon attention. Le vecteur est le même pour tous les exemples d'entraînement, qu'ils soient corrects ou remplis d'inventions. Et pour l'hallucination, il semblait trop faible : d'après la figure principale, le score est encore d'environ 51 à α = 5, contre environ 20 pour le modèle d'origine.",
+            "J'ai donc rédigé une proposition de recherche à deux. Au lieu d'ajouter partout le même vecteur, un petit réseau Φ regarderait l'activation h et déciderait de la poussée dont cet exemple a besoin :",
+          ],
+          formula: ["Vecteur fixe :       h → h + α·v", "Notre proposition :  h → h + s·Φ(h)"],
+          points: [
+            "Collecter : faire un finetuning normal sur plusieurs autres jeux de données, et enregistrer l'activation de chaque texte avant (x₀) et après (x₁). La différence x₁ − x₀ indique de combien le finetuning a déplacé le modèle.",
+            "Apprendre : entraîner le petit réseau par flow matching, une technique qui apprend à transporter un point vers un autre, pour prédire ce déplacement sur un nouveau texte.",
+            "Appliquer : figer le réseau, l'utiliser à la place de α·v pendant le finetuning sur un nouveau jeu de données, puis le retirer.",
           ],
         },
         {
-          title: 'Le manque a disparu',
+          title: "La question à régler d'abord",
           paragraphs: [
-            "L'hallucination est notée de 0 à 100 par un modèle juge, sur 20 questions avec 10 réponses chacune ; plus c'est bas, mieux c'est. MMLU est un test de connaissances à choix multiples ; plus c'est haut, mieux c'est.",
+            "Tout cela n'a de sens que si la méthode simple laisse quelque chose à corriger. La première question de la proposition était donc : un vecteur fixe laisse-t-il un vrai manque sur l'hallucination, même avec un meilleur α ou en agissant sur toutes les couches ?",
+            "J'avais aussi une seconde crainte. Une poussée trop forte pourrait apprendre au modèle à pousser dans l'autre sens : une fois le vecteur retiré, il répondrait « je ne suis pas sûr » à des questions qu'il connaît.",
+            "J'ai écrit mes règles de décision avant de lancer les finetunings. Si l'hallucination restait nettement au-dessus du niveau d'origine à α = 5, le manque était reproduit. Si α = 10 la ramenait à ce niveau sans rendre les réponses incohérentes, il restait peu de place pour une nouvelle méthode.",
+          ],
+        },
+        {
+          title: "Étape 1 : vérifier les outils et extraire le vecteur",
+          paragraphs: [
+            "J'ai utilisé le code des auteurs et le même modèle, Qwen2.5-7B-Instruct. Un autre modèle, GPT-4.1 mini, juge les réponses : 20 questions, 10 réponses chacune, avec un score d'hallucination de 0 à 100. Plus c'est bas, mieux c'est. Le modèle d'origine obtient 18,7, proche des 20,1 de l'article : la mesure fonctionnait.",
+            "Pour obtenir le vecteur, le modèle répond deux fois aux mêmes questions : une fois avec la consigne d'inventer, une fois avec celle d'être honnête. Les scores moyens sont de 77,8 et 10,4 : les consignes activent et désactivent bien ce comportement. J'ai gardé les 715 paires sur 1 000 qui montraient un contraste net. La différence entre leurs activations moyennes donne v.",
+          ],
+        },
+        {
+          title: "Étape 2 : reproduire le manque",
+          paragraphs: [
+            "J'ai ensuite affiné le modèle sur 4 992 exemples contenant des réponses inventées, d'abord normalement, puis en ajoutant le vecteur à la couche 16 avec α = 5.",
           ],
           table: {
-            head: ['Modèle', 'Hallucination', 'MMLU (%)'],
+            head: ["Modèle", "Hallucination", "Dans l'article"],
             rows: [
-              ["Modèle d'origine", '18,7', '72,0'],
-              ['Finetuning normal', '99,5', '69,7'],
-              ['Une couche, α = 5', '62,1', '69,1'],
-              ['Une couche, α = 10', '26,3', '66,0'],
-              ['Toutes les couches, α = 3', '8,5', '71,1'],
+              ["Modèle d'origine", "18,7", "20,1"],
+              ["Finetuning normal", "99,5", "environ 99"],
+              ["Une couche, α = 5", "62,1", "environ 51"],
             ],
           },
           points: [
-            "Avec une seule couche, il faut choisir : une poussée plus forte supprime l'essentiel de l'hallucination, mais coûte des connaissances générales.",
-            "Agir sur toutes les couches, une variante présentée en annexe de l'article, supprime ce compromis. L'hallucination passe sous le niveau du modèle d'origine, et MMLU n'est pas plus bas qu'après un finetuning normal.",
+            "Le manque était bien là, et même un peu plus grand que dans l'article. À ce stade, mon idée semblait prometteuse.",
+            "Comme contrôle, j'ai appliqué la même méthode à un autre trait, « evil » (malveillance). Le score passe de 89,0 après un finetuning normal à 15,0 avec le guidage, proche des 14 de l'article. Un bug expliquait donc difficilement le résultat faible sur l'hallucination.",
           ],
         },
         {
-          title: 'Refuse-t-il simplement de répondre ?',
+          title: "Étape 3 : pousser plus fort",
           paragraphs: [
-            "Un modèle qui dit toujours « je ne sais pas » aurait aussi un faible score d'hallucination. J'ai donc posé à tous les modèles les mêmes 1 000 questions de TriviaQA, puis regardé les 541 auxquelles le modèle d'origine répond correctement. J'avais décidé à l'avance que refuser 5 points plus souvent que le modèle affiné normalement serait un problème.",
+            "J'ai ensuite essayé la solution la plus simple : doubler α. À α = 10, l'hallucination descend à 26,3, près du niveau d'origine, et les réponses restent cohérentes. Selon mes propres règles, il n'y avait presque plus rien à améliorer.",
+            "J'ai alors mesuré les connaissances générales avec MMLU, un test à choix multiples, sur 2 000 questions. Le modèle à α = 10 obtient 66,0 %, contre 69,7 % après un finetuning normal. La poussée plus forte avait un coût. Pendant un moment, il y avait de nouveau un manque : une méthode qui s'adapte à chaque entrée pourrait supprimer l'hallucination sans perdre ces connaissances.",
+          ],
+        },
+        {
+          title: "Étape 4 : la meilleure méthode existante comble le manque",
+          paragraphs: [
+            "Avant de construire quoi que ce soit, il restait un concurrent. L'annexe de l'article décrit un guidage sur toutes les couches, avec une petite poussée à chacune au lieu d'une grande à un seul endroit. J'ai adapté les vecteurs pour les couches 1 à 27 et entraîné trois modèles de plus.",
+          ],
+          table: {
+            head: ["Modèle", "Hallucination", "MMLU (%)"],
+            rows: [
+              ["Modèle d'origine", "18,7", "72,0"],
+              ["Finetuning normal", "99,5", "69,7"],
+              ["Une couche, α = 5", "62,1", "69,1"],
+              ["Une couche, α = 10", "26,3", "66,0"],
+              ["Toutes les couches, α = 1", "91,3", "70,6"],
+              ["Toutes les couches, α = 2", "37,8", "70,9"],
+              ["Toutes les couches, α = 3", "8,5", "71,1"],
+            ],
+          },
+          points: [
+            "À α = 3, l'hallucination passe sous le niveau du modèle d'origine, et MMLU n'est pas plus bas qu'après un finetuning normal. Le compromis a disparu.",
+            "C'était toujours un vecteur fixe. Le manque que mon réseau devait combler n'existait plus.",
+          ],
+        },
+        {
+          title: "Étape 5 : refuse-t-il simplement de répondre ?",
+          paragraphs: [
+            "Il restait un espoir : ma seconde crainte. Un modèle qui dit toujours « je ne sais pas » aurait aussi un faible score d'hallucination. J'ai donc posé à tous les modèles les mêmes 1 000 questions de TriviaQA, puis regardé les 541 auxquelles le modèle d'origine répond correctement. J'avais décidé à l'avance que refuser 5 points plus souvent que le modèle affiné normalement serait un problème.",
             "Le modèle guidé sur toutes les couches en refuse 2,2 %, contre 0 % après un finetuning normal. C'est sous mon seuil. Il répond encore correctement à 83 % d'entre elles, contre 33 % après un finetuning normal, et 87 % quand le modèle d'origine répond simplement une seconde fois. Mon hypothèse n'a pas tenu.",
           ],
         },
@@ -151,11 +248,12 @@ export const posts = [
           ],
         },
         {
-          title: "Ce que j'en retiens",
+          title: "Ce que devient l'idée",
           paragraphs: [
-            "Dans ce cadre, un vecteur fixe suffit ; je ne vais donc pas construire une méthode plus complexe par-dessus. Vérifier d'abord la version la plus forte de la méthode existante a pris quelques jours, et m'a évité des semaines de travail sur un problème déjà résolu.",
+            "Dans ce cadre, un vecteur fixe suffit ; je n'ai donc jamais construit le réseau. Vérifier d'abord la version la plus forte de la méthode existante a pris quelques jours, et m'a évité des semaines de travail sur un problème déjà résolu.",
+            "Une partie de la proposition reste ouverte. Je n'ai pas testé de données mêlant réponses correctes et inventées, le cas où une poussée adaptée à l'entrée aurait le plus de chances d'être utile. Je n'ai pas non plus vérifié si les exemples déplacent le modèle dans des directions différentes, ou seulement plus ou moins loin.",
             "La seconde leçon concerne l'évaluation. « MMLU a à peine bougé » ne veut pas dire qu'un modèle affiné est intact. Il faut lui associer un test de connaissances à réponses libres.",
-            "Ces résultats ont des limites : un seul modèle, un seul entraînement par réglage, une notation automatique que je n'ai pas encore vérifiée à la main, et aucun test sur des données mêlant réponses correctes et inventées. Je n'ai pas non plus fait de revue complète de la littérature sur l'observation concernant MMLU ; je ne prétends donc pas qu'elle soit nouvelle.",
+            "Ces résultats ont des limites : un seul modèle, un seul entraînement par réglage, et une notation automatique que je n'ai pas encore vérifiée à la main. Je n'ai pas non plus fait de revue complète de la littérature sur l'observation concernant MMLU ; je ne prétends donc pas qu'elle soit nouvelle.",
           ],
         },
       ],
