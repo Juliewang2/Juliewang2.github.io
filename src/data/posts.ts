@@ -23,7 +23,7 @@ export const posts = [
           title: "My idea: a push that depends on the input",
           paragraphs: [
             "Two things in the paper caught my attention. The vector is the same for every training example, whether that example is clean or full of inventions. And for hallucination it seemed too weak: reading the paper’s main figure, the score is still about 51 at α = 5, against about 20 for the original model.",
-            "So I wrote a research proposal with a teammate. Instead of adding the same vector everywhere, a small network Φ would look at the activation h and decide which push this particular example needs:",
+            "So I wrote a research proposal with Aishi Mukhopadhyay (Heritage Institute of Technology). Instead of adding the same vector everywhere, a small network Φ would look at the activation h and decide which push this particular example needs:",
           ],
           formula: ["Fixed vector:  h → h + α·v", "Our proposal:  h → h + s·Φ(h)"],
           points: [
@@ -149,7 +149,7 @@ export const posts = [
           title: "Mon idée : une poussée qui dépend de l'entrée",
           paragraphs: [
             "Deux points de l'article ont attiré mon attention. Le vecteur est le même pour tous les exemples d'entraînement, qu'ils soient corrects ou remplis d'inventions. Et pour l'hallucination, il semblait trop faible : d'après la figure principale, le score est encore d'environ 51 à α = 5, contre environ 20 pour le modèle d'origine.",
-            "J'ai donc rédigé une proposition de recherche à deux. Au lieu d'ajouter partout le même vecteur, un petit réseau Φ regarderait l'activation h et déciderait de la poussée dont cet exemple a besoin :",
+            "J'ai donc rédigé une proposition de recherche avec Aishi Mukhopadhyay (Heritage Institute of Technology). Au lieu d'ajouter partout le même vecteur, un petit réseau Φ regarderait l'activation h et déciderait de la poussée dont cet exemple a besoin :",
           ],
           formula: ["Vecteur fixe :       h → h + α·v", "Notre proposition :  h → h + s·Φ(h)"],
           points: [
