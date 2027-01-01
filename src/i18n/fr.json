@@ -43,9 +43,5 @@
   "nav.learning": "Carnet",
   "learning.title": "Carnet d’apprentissage",
   "learning.intro": "De courtes notes sur ce que j’étudie, ce qui me résiste et ce que cela change dans ma façon de penser.",
-  "learning.learned": "Ce que j’ai appris",
-  "learning.stuck": "Ce qui m’a posé problème",
-  "learning.changed": "Ce que cela a changé pour moi",
-  "learning.related": "Lire l’article associé",
   "lang.label": "Langue"
 }

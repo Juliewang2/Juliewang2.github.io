@@ -1,45 +1,35 @@
 ---
+import { getCollection } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import { t, langPaths, type Lang } from '../../../i18n';
-import { learningNotes } from '../../../data/learning';
 
 export const getStaticPaths = langPaths;
 
 const lang = Astro.params.lang as Lang;
 const tr = t(lang);
+const notes = (await getCollection('learning', ({ id }) => id.startsWith(`${lang}/`)))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 ---
 
 <Base lang={lang} title={tr('learning.title')} description={tr('learning.intro')}>
   <p class="eyebrow">$ git log ~/learning</p>
   <h1>{tr('learning.title')}</h1>
   <p class="lede">{tr('learning.intro')}</p>
-  {learningNotes.map((note) => {
-    const n = note[lang];
-    return (
-      <article class="card" id={note.id}>
-        <p class="meta">{n.date}</p>
-        <h2>{n.title}</h2>
-        <ul class="tags">{note.topics.map((topic) => <li>{topic}</li>)}</ul>
-        <h3>{tr('learning.learned')}</h3>
-        <p>{n.learned}</p>
-        <h3>{tr('learning.stuck')}</h3>
-        <p>{n.stuck}</p>
-        <h3>{tr('learning.changed')}</h3>
-        <p class="changed">{n.changed}</p>
-        {note.post && <a class="read" href={`/${lang}/blog/${note.post}/`}>{tr('learning.related')} →</a>}
-      </article>
-    );
-  })}
+  {notes.map(({ id, data }) => (
+    <article class="card">
+      <p class="meta"><time>{data.date.toISOString().slice(0, 10)}</time></p>
+      <h2><a href={`/${lang}/learning/${id.split('/')[1]}/`}>{data.title}</a></h2>
+      <p>{data.description}</p>
+    </article>
+  ))}
 </Base>
 
 <style>
   h1 { font-size: clamp(2rem, 6vw, 2.8rem); margin: 0 0 var(--space-2); }
   .lede { color: var(--color-muted); margin-bottom: var(--space-5); }
-  .card { scroll-margin-top: 5rem; }
   .meta { margin: 0; }
   h2 { margin: var(--space-2) 0; font-size: 1.35rem; }
-  h3 { margin: var(--space-3) 0 var(--space-1); font-family: var(--font-mono); font-size: 0.85rem; font-weight: 500; letter-spacing: 0; color: var(--color-accent-2); }
-  .card p { color: #c7cede; margin-top: 0; }
-  .card .changed { color: var(--color-text); border-left: 2px solid var(--color-accent); padding-left: var(--space-3); }
-  .read { font-family: var(--font-mono); font-size: 0.85rem; text-decoration: none; }
+  h2 a { color: inherit; text-decoration: none; }
+  h2 a::after { content: ''; position: absolute; inset: 0; }
+  .card p:last-child { color: #c7cede; margin-bottom: 0; }
 </style>

@@ -8,11 +8,16 @@ interface Props {
   lang: Lang;
   title?: string;
   description?: string;
+  /** Languages this page exists in, when not all of them. */
+  translations?: Lang[];
+  /** Section the language switcher opens when a translation is missing. */
+  fallback?: string;
 }
 
-const { lang, title, description } = Astro.props;
+const { lang, title, description, translations = langs, fallback = '' } = Astro.props;
 const tr = t(lang);
 const path = Astro.url.pathname;
+const langHref = (l: Lang) => translations.includes(l) ? switchPath(path, l) : `/${l}/${fallback}/`;
 const pageTitle = title ? `${title} · ${tr('site.title')}` : tr('site.title');
 const nav = [
   { href: `/${lang}/`, label: tr('nav.home') },
@@ -34,7 +39,7 @@ const current = (href: string) => href === `/${lang}/` ? path.replace(/\/?$/, '/
     <link rel="preload" as="font" type="font/woff2" href={mono} crossorigin />
     <title>{pageTitle}</title>
     <meta name="description" content={description ?? tr('site.description')} />
-    {langs.map((l) => <link rel="alternate" hreflang={l} href={new URL(switchPath(path, l), Astro.site)} />)}
+    {translations.map((l) => <link rel="alternate" hreflang={l} href={new URL(switchPath(path, l), Astro.site)} />)}
   </head>
   <body>
     <header class="site-header">
@@ -48,7 +53,7 @@ const current = (href: string) => href === `/${lang}/` ? path.replace(/\/?$/, '/
             <li>
               <ul class="langs" aria-label={tr('lang.label')}>
                 {langs.map((l) => (
-                  <li><a class="lang" href={switchPath(path, l)} hreflang={l} lang={l} aria-label={langLabels[l].name} aria-current={l === lang ? 'true' : undefined}>{langLabels[l].short}</a></li>
+                  <li><a class="lang" href={langHref(l)} hreflang={l} lang={l} aria-label={langLabels[l].name} aria-current={l === lang ? 'true' : undefined}>{langLabels[l].short}</a></li>
                 ))}
               </ul>
             </li>

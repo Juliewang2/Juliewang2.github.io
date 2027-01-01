@@ -43,9 +43,5 @@
   "nav.learning": "Learning",
   "learning.title": "What I am learning",
   "learning.intro": "Short notes on what I study, where I get stuck, and what it changes in how I think.",
-  "learning.learned": "What I learned",
-  "learning.stuck": "Where I got stuck",
-  "learning.changed": "What changed for me",
-  "learning.related": "Read the related post",
   "lang.label": "Language"
 }

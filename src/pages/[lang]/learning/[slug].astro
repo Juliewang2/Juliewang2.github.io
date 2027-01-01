@@ -1,0 +1,51 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import { t, type Lang } from '../../../i18n';
+
+export const getStaticPaths = async () => {
+  const notes = await getCollection('learning');
+  return notes.map((note) => {
+    const [lang, slug] = note.id.split('/');
+    const translations = notes.filter((n) => n.id.split('/')[1] === slug).map((n) => n.id.split('/')[0] as Lang);
+    return { params: { lang, slug }, props: { note, translations } };
+  });
+};
+
+const lang = Astro.params.lang as Lang;
+const tr = t(lang);
+const { note, translations } = Astro.props;
+const { title, date, description } = note.data;
+const { Content } = await render(note);
+---
+
+<Base lang={lang} title={title} description={description} translations={translations} fallback="learning">
+  <a class="back" href={`/${lang}/learning/`}>← {tr('learning.title')}</a>
+  <article>
+    <header>
+      <h1>{title}</h1>
+      <p class="meta">Jiayi Wang · <time>{date.toISOString().slice(0, 10)}</time></p>
+    </header>
+    <p class="lead">{description}</p>
+    <div class="prose"><Content /></div>
+  </article>
+</Base>
+
+<style>
+  .back { font-family: var(--font-mono); font-size: 0.85rem; text-decoration: none; }
+  header { margin: var(--space-4) 0 var(--space-5); }
+  h1 { font-size: clamp(1.9rem, 5vw, 2.6rem); margin-bottom: var(--space-3); }
+  .lead { font-size: 1.15rem; border-left: 2px solid var(--color-accent-2); padding-left: var(--space-3); }
+  .prose :global(h2) { font-size: 1.35rem; margin-top: var(--space-5); }
+  .prose :global(h2)::before { content: '## '; font-family: var(--font-mono); color: var(--color-accent-2); font-weight: 500; }
+  .prose :global(h3) { font-size: 1.1rem; margin-top: var(--space-4); }
+  .prose :global(:is(p, li, td)) { color: #c7cede; }
+  .prose :global(strong) { color: var(--color-text); }
+  .prose :global(li) { margin-bottom: var(--space-2); }
+  .prose :global(li::marker) { color: var(--color-accent); }
+  .prose :global(pre) { overflow-x: auto; margin: var(--space-4) 0; padding: var(--space-3) var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-surface) !important; font-size: 0.9rem; }
+  .prose :global(:not(pre) > code) { font-size: 0.9em; color: var(--color-accent-2); }
+  .prose :global(table) { width: 100%; margin: var(--space-4) 0; border-collapse: collapse; font-size: 0.95rem; }
+  .prose :global(:is(th, td)) { padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--color-border); text-align: left; }
+  .prose :global(th) { color: var(--color-muted); font-size: 0.85rem; }
+</style>
